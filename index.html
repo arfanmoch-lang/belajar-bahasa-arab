@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العربيّة بين يديك — Versi Indonesia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lateef:wght@400;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #181c27;
+    --surface2: #1e2333;
+    --border: #2a3050;
+    --accent: #c9a84c;
+    --accent2: #7b9fd4;
+    --accent3: #6dbf9e;
+    --text: #e8e4d9;
+    --text-dim: #8a8fa8;
+    --arabic: #f5e6c8;
+    --latin: #a8c4e0;
+    --id: #b8dcc8;
+    --gold: #d4a843;
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0a0e18 0%, #131826 50%, #0d1220 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 1.5rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 2.8rem;
+    color: var(--gold);
+    direction: rtl;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+    text-shadow: 0 0 40px rgba(201,168,76,0.3);
+  }
+  .header-sub {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin-bottom: 0.2rem;
+    letter-spacing: 0.03em;
+  }
+  .header-tagline {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+  .header-links {
+    display: flex;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .header-links a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.7rem;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: all 0.2s;
+  }
+  .header-links a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* ── UNIT NAV ── */
+  .unit-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,17,23,0.97);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 1rem;
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .unit-nav::-webkit-scrollbar { display: none; }
+  .unit-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.78rem;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .unit-btn:hover, .unit-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0f1117;
+    font-weight: 700;
+  }
+  .unit-btn.practice-btn.active {
+    background: var(--accent3);
+    border-color: var(--accent3);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 1rem 4rem;
+  }
+
+  /* ── UNIT SECTION ── */
+  .unit-section { display: none; padding-top: 2rem; }
+  .unit-section.visible { display: block; }
+
+  .unit-header {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .unit-num {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    direction: rtl;
+    margin-bottom: 0.2rem;
+  }
+  .unit-arabic-title {
+    font-family: 'Amiri', serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    direction: rtl;
+    margin-bottom: 0.2rem;
+  }
+  .unit-latin { font-size: 0.9rem; color: var(--latin); font-style: italic; }
+  .unit-id { font-size: 1.1rem; color: var(--text); margin-top: 0.2rem; font-weight: 600; }
+
+  /* Lesson TOC */
+  .lesson-toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem 1.2rem;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .lesson-toc span {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    padding: 0.2rem 0.5rem;
+  }
+  .toc-link {
+    font-size: 0.78rem;
+    color: var(--accent2);
+    text-decoration: none;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid rgba(123,159,212,0.3);
+    border-radius: 12px;
+    transition: all 0.2s;
+  }
+  .toc-link:hover { background: rgba(123,159,212,0.1); }
+
+  /* ── LESSON ── */
+  .lesson {
+    margin-bottom: 3rem;
+    scroll-margin-top: 80px;
+  }
+  .lesson-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .lesson-num {
+    font-family: 'Amiri', serif;
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    white-space: nowrap;
+    direction: rtl;
+  }
+  .lesson-title-ar {
+    font-family: 'Amiri', serif;
+    font-size: 1.4rem;
+    color: var(--arabic);
+    direction: rtl;
+  }
+  .lesson-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* ── DIALOGUE ── */
+  .dialogue-title {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    margin-bottom: 0.8rem;
+    padding: 0.2rem 0.8rem;
+    background: var(--surface2);
+    border-radius: 6px;
+    display: inline-block;
+    direction: rtl;
+  }
+  .dialogue {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    margin-bottom: 1.5rem;
+  }
+  .dialogue-line {
+    padding: 0.9rem 1.2rem;
+    border-bottom: 1px solid rgba(42,48,80,0.5);
+    display: grid;
+    gap: 0.15rem;
+  }
+  .dialogue-line:last-child { border-bottom: none; }
+  .dl-speaker {
+    font-size: 0.72rem;
+    color: var(--gold);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .dl-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.35rem;
+    color: var(--arabic);
+    direction: rtl;
+    line-height: 1.5;
+  }
+  .dl-latin {
+    font-size: 0.82rem;
+    color: var(--latin);
+    font-style: italic;
+  }
+  .dl-id {
+    font-size: 0.88rem;
+    color: var(--id);
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 1.5rem 0;
+  }
+
+  /* ── VOCAB ── */
+  .vocab-title {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    direction: rtl;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .vocab-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .vocab-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+    transition: border-color 0.2s;
+  }
+  .vocab-item:hover { border-color: var(--accent); }
+  .vi-arabic {
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    color: var(--arabic);
+    direction: rtl;
+    display: block;
+  }
+  .vi-latin {
+    font-size: 0.75rem;
+    color: var(--latin);
+    font-style: italic;
+  }
+  .vi-id {
+    font-size: 0.82rem;
+    color: var(--id);
+    font-weight: 600;
+  }
+
+  /* ── TABLE ── */
+  .arabic-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+  }
+  .arabic-table th {
+    background: var(--surface2);
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    color: var(--text-dim);
+    font-weight: 700;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.78rem;
+    letter-spacing: 0.03em;
+  }
+  .arabic-table td {
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid rgba(42,48,80,0.4);
+    vertical-align: top;
+  }
+  .arabic-table tr:last-child td { border-bottom: none; }
+  .arabic-table tr:hover td { background: rgba(255,255,255,0.02); }
+  .arabic-table .ar { font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--arabic); direction: rtl; }
+  .arabic-table .lat { color: var(--latin); font-style: italic; font-size: 0.8rem; }
+  .arabic-table .idn { color: var(--id); }
+
+  /* ── GRAMMAR BOX ── */
+  .grammar-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+  .grammar-box h4 {
+    font-size: 0.85rem;
+    color: var(--accent2);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── NUMBERS ── */
+  .numbers-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+  }
+  .number-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 0.5rem;
+    text-align: center;
+  }
+  .num-ar { font-family: 'Amiri', serif; font-size: 1.8rem; color: var(--gold); direction: rtl; }
+  .num-word { font-family: 'Amiri', serif; font-size: 1rem; color: var(--arabic); direction: rtl; }
+  .num-lat { font-size: 0.7rem; color: var(--latin); font-style: italic; }
+
+  /* ── WRITING ── */
+  .writing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+  .letter-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    text-align: center;
+  }
+  .lc-main { font-family: 'Amiri', serif; font-size: 2.5rem; color: var(--gold); direction: rtl; }
+  .lc-name { font-size: 0.8rem; color: var(--text-dim); margin-bottom: 0.3rem; }
+  .lc-forms { font-family: 'Amiri', serif; font-size: 1rem; color: var(--arabic); direction: rtl; }
+
+  /* ── EXERCISE ── */
+  .exercise-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+  .exercise-box h4 {
+    font-size: 0.82rem;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .exercise-item {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(42,48,80,0.4);
+    display: grid;
+    gap: 0.15rem;
+  }
+  .exercise-item:last-child { border-bottom: none; }
+  .ei-num { font-size: 0.72rem; color: var(--text-dim); }
+  .ei-arabic { font-family: 'Amiri', serif; font-size: 1.2rem; color: var(--arabic); direction: rtl; }
+  .ei-latin { font-size: 0.78rem; color: var(--latin); font-style: italic; }
+  .ei-id { font-size: 0.82rem; color: var(--id); }
+
+  /* ── PRACTICE SECTION ── */
+  #practice-section {
+    padding-top: 2rem;
+  }
+  .practice-header {
+    text-align: center;
+    padding: 2rem 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .practice-header h2 {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    direction: rtl;
+    margin-bottom: 0.3rem;
+  }
+  .practice-controls {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+    align-items: center;
+  }
+  .practice-controls label { font-size: 0.82rem; color: var(--text-dim); }
+  .practice-controls select {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .score-display {
+    margin-left: auto;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent3);
+  }
+  .flashcard-wrap {
+    perspective: 1200px;
+    margin-bottom: 1.5rem;
+  }
+  .flashcard {
+    width: 100%;
+    min-height: 200px;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+    cursor: pointer;
+  }
+  .flashcard.flipped { transform: rotateY(180deg); }
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    gap: 0.5rem;
+  }
+  .card-back { transform: rotateY(180deg); background: var(--surface2); }
+  .card-arabic { font-family: 'Amiri', serif; font-size: 2rem; color: var(--arabic); direction: rtl; text-align: center; }
+  .card-latin { font-size: 0.9rem; color: var(--latin); font-style: italic; text-align: center; }
+  .card-id { font-size: 1.1rem; color: var(--id); font-weight: 700; text-align: center; }
+  .card-hint { font-size: 0.72rem; color: var(--text-dim); position: absolute; bottom: 1rem; }
+  .practice-btns {
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    padding: 0.6rem 1.4rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--accent); color: #0f1117; }
+  .btn-primary:hover { background: #e0ba58; }
+  .btn-secondary { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { border-color: var(--accent2); }
+  .btn-success { background: var(--accent3); color: #0f1117; }
+  .btn-danger { background: #c96c6c; color: #fff; }
+
+  /* Dialog quiz */
+  .quiz-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .quiz-question { font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--arabic); direction: rtl; margin-bottom: 1rem; }
+  .quiz-options { display: grid; gap: 0.5rem; }
+  .quiz-opt {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.7rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.88rem;
+    transition: all 0.2s;
+  }
+  .quiz-opt:hover { border-color: var(--accent2); }
+  .quiz-opt.correct { background: rgba(109,191,158,0.2); border-color: var(--accent3); }
+  .quiz-opt.wrong { background: rgba(201,108,108,0.2); border-color: #c96c6c; }
+  .quiz-feedback {
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    display: none;
+  }
+  .quiz-feedback.show { display: block; }
+  .quiz-feedback.ok { background: rgba(109,191,158,0.15); color: var(--accent3); }
+  .quiz-feedback.no { background: rgba(201,108,108,0.15); color: #e08080; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 2rem 1rem;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.82rem;
+  }
+  footer .footer-arabic { font-family: 'Amiri', serif; font-size: 1.1rem; color: var(--gold); direction: rtl; margin-bottom: 0.5rem; }
+  footer a { color: var(--text-dim); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .header-arabic { font-size: 2rem; }
+    .numbers-grid { grid-template-columns: repeat(3, 1fr); }
+    .writing-grid { grid-template-columns: repeat(2, 1fr); }
+    .vocab-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-arabic">العربيّة بين يديك</div>
+  <div class="header-sub">Al-ʿArabiyyah Bayna Yadayk — Bahasa Arab di Tanganmu</div>
+  <div class="header-tagline">Buku 1 · Buku Siswa · Bagian 1 · Unit 1–8</div>
+  <div class="header-links">
+    <a href="#">📸 IG</a>
+    <a href="#">📘 FB</a>
+    <a href="#">🧵 Threads</a>
+  </div>
+</header>
+
+<nav class="unit-nav">
+  <button class="unit-btn active" onclick="showUnit('unit1')">١ التحية</button>
+  <button class="unit-btn" onclick="showUnit('unit2')">٢ الأسرة</button>
+  <button class="unit-btn" onclick="showUnit('unit3')">٣ السكن</button>
+  <button class="unit-btn" onclick="showUnit('unit4')">٤ الحياة</button>
+  <button class="unit-btn" onclick="showUnit('unit5')">٥ الطعام</button>
+  <button class="unit-btn" onclick="showUnit('unit6')">٦ الصلاة</button>
+  <button class="unit-btn" onclick="showUnit('unit7')">٧ الدراسة</button>
+  <button class="unit-btn" onclick="showUnit('unit8')">٨ العمل</button>
+  <button class="unit-btn practice-btn" onclick="showUnit('practice')">✎ Latihan</button>
+</nav>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════
+     UNIT 1 — GREETINGS
+═══════════════════════════════════════════ -->
+<section id="unit1" class="unit-section visible">
+  <div class="unit-header">
+    <div class="unit-num">الوحدة ١ — Unit 1</div>
+    <div class="unit-arabic-title">التَّحيَّةُ والتَّعارُف</div>
+    <div class="unit-latin">At-Taḥiyyatu wat-Taʿāruf</div>
+    <div class="unit-id">Salam & Perkenalan</div>
+  </div>
+
+  <div class="lesson-toc">
+    <span>Pelajaran:</span>
+    <a class="toc-link" href="#l1">1 Salam</a>
+    <a class="toc-link" href="#l2">2 Dari Mana?</a>
+    <a class="toc-link" href="#l3">3 Perkenalan</a>
+    <a class="toc-link" href="#l4">4 Angka 1–5</a>
+    <a class="toc-link" href="#l5">5 Tata Bahasa</a>
+    <a class="toc-link" href="#l6">6 Bunyi</a>
+    <a class="toc-link" href="#l7">7 Berbicara</a>
+    <a class="toc-link" href="#l8">8 Membaca</a>
+    <a class="toc-link" href="#l9">9 Menulis أ د ذ</a>
+  </div>
+
+  <!-- Lesson 1 -->
+  <div class="lesson" id="l1">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ١ — Pelajaran 1</div>
+      <div class="lesson-title-ar">التَّحيَّة والتَّعارُف</div>
+      <div class="lesson-subtitle">Salam & Berkenalan</div>
+    </div>
+
+    <div class="dialogue-title">الحوار الأوّل (أ) — Dialog 1 (a)</div>
+    <div class="dialogue">
+      <div class="dialogue-line">
+        <div class="dl-speaker">خالد — Khalid</div>
+        <div class="dl-arabic">السَّلامُ عَلَيْكُم .</div>
+        <div class="dl-latin">As-salāmu ʿalaykum.</div>
+        <div class="dl-id">Assalamu'alaikum.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">خليل — Khalil</div>
+        <div class="dl-arabic">وَعَلَيْكُمُ السَّلام .</div>
+        <div class="dl-latin">Wa ʿalaykumu as-salām.</div>
+        <div class="dl-id">Wa'alaikumussalam.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">خالد — Khalid</div>
+        <div class="dl-arabic">اسْمي خالد ، ما اسْمُكَ ؟</div>
+        <div class="dl-latin">Ismī Khālid, mā ismuka?</div>
+        <div class="dl-id">Namaku Khalid, siapa namamu?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">خليل — Khalil</div>
+        <div class="dl-arabic">اسْمي خَليل .</div>
+        <div class="dl-latin">Ismī Khalīl.</div>
+        <div class="dl-id">Namaku Khalil.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">خالد — Khalid</div>
+        <div class="dl-arabic">كَيْفَ حالُكَ ؟</div>
+        <div class="dl-latin">Kayfa ḥāluka?</div>
+        <div class="dl-id">Apa kabarmu?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">خليل — Khalil</div>
+        <div class="dl-arabic">بِخَيْرٍ ، وَالحَمْدُ لله . وَكَيْفَ حالُكَ أنْتَ ؟</div>
+        <div class="dl-latin">Bi-khayrin, wal-ḥamdu lillāh. Wa kayfa ḥāluka anta?</div>
+        <div class="dl-id">Baik, alhamdulillah. Dan apa kabarmu?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">خالد — Khalid</div>
+        <div class="dl-arabic">بِخَيْرٍ ، وَالحَمْدُ لله .</div>
+        <div class="dl-latin">Bi-khayrin, wal-ḥamdu lillāh.</div>
+        <div class="dl-id">Baik, alhamdulillah.</div>
+      </div>
+    </div>
+
+    <div class="dialogue-title">الحوار الأوّل (ب) — Dialog 1 (b)</div>
+    <div class="dialogue">
+      <div class="dialogue-line">
+        <div class="dl-speaker">خَوْلة — Khawla</div>
+        <div class="dl-arabic">السَّلامُ عَلَيْكُم .</div>
+        <div class="dl-latin">As-salāmu ʿalaykum.</div>
+        <div class="dl-id">Assalamu'alaikum.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">خَديجَة — Khadijah</div>
+        <div class="dl-arabic">وَعَلَيْكُمُ السَّلام .</div>
+        <div class="dl-latin">Wa ʿalaykumu as-salām.</div>
+        <div class="dl-id">Wa'alaikumussalam.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">خَوْلة — Khawla</div>
+        <div class="dl-arabic">اسْمي خَوْلة ، ما اسْمُكِ ؟</div>
+        <div class="dl-latin">Ismī Khawla, mā ismuki?</div>
+        <div class="dl-id">Namaku Khawla, siapa namamu?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">خَديجَة — Khadijah</div>
+        <div class="dl-arabic">اسْمي خَديجة .</div>
+        <div class="dl-latin">Ismī Khadīja.</div>
+        <div class="dl-id">Namaku Khadijah.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">خَوْلة — Khawla</div>
+        <div class="dl-arabic">كَيْفَ حالُكِ ؟</div>
+        <div class="dl-latin">Kayfa ḥāluki?</div>
+        <div class="dl-id">Apa kabarmu?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">خَديجَة — Khadijah</div>
+        <div class="dl-arabic">بِخَيْرٍ ، وَالحَمْدُ لله . وَكَيْفَ حالُكِ أنْتِ ؟</div>
+        <div class="dl-latin">Bi-khayrin, wal-ḥamdu lillāh. Wa kayfa ḥāluki anti?</div>
+        <div class="dl-id">Baik, alhamdulillah. Dan apa kabarmu?</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Kosakata</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">السَّلامُ عَلَيْكُم</span><div class="vi-latin">As-salāmu ʿalaykum</div><div class="vi-id">Semoga keselamatan atasmu</div></div>
+      <div class="vocab-item"><span class="vi-arabic">وَعَلَيْكُمُ السَّلام</span><div class="vi-latin">Wa ʿalaykumu as-salām</div><div class="vi-id">Dan atasmu juga keselamatan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">ما اسْمُكَ ؟</span><div class="vi-latin">Mā ismuka?</div><div class="vi-id">Siapa namamu? (lk.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">ما اسْمُكِ ؟</span><div class="vi-latin">Mā ismuki?</div><div class="vi-id">Siapa namamu? (pr.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">اسْمي</span><div class="vi-latin">Ismī</div><div class="vi-id">Namaku adalah…</div></div>
+      <div class="vocab-item"><span class="vi-arabic">كَيْفَ حالُكَ ؟</span><div class="vi-latin">Kayfa ḥāluka?</div><div class="vi-id">Apa kabarmu? (lk.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">كَيْفَ حالُكِ ؟</span><div class="vi-latin">Kayfa ḥāluki?</div><div class="vi-id">Apa kabarmu? (pr.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">بِخَيْرٍ ، وَالحَمْدُ لله</span><div class="vi-latin">Bi-khayrin, wal-ḥamdu lillāh</div><div class="vi-id">Baik, alhamdulillah</div></div>
+      <div class="vocab-item"><span class="vi-arabic">أنْتَ</span><div class="vi-latin">Anta</div><div class="vi-id">Kamu (lk.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">أنْتِ</span><div class="vi-latin">Anti</div><div class="vi-id">Kamu (pr.)</div></div>
+    </div>
+
+    <div class="exercise-box">
+      <h4>تدريب — Latihan: Jawablah</h4>
+      <div class="exercise-item"><div class="ei-num">1</div><div class="ei-arabic">السَّلامُ عَلَيْكُم .</div><div class="ei-latin">As-salāmu ʿalaykum.</div><div class="ei-id">Assalamu'alaikum. → (jawablah)</div></div>
+      <div class="exercise-item"><div class="ei-num">2</div><div class="ei-arabic">ما اسْمُكَ ؟</div><div class="ei-latin">Mā ismuka?</div><div class="ei-id">Siapa namamu? → (jawablah)</div></div>
+      <div class="exercise-item"><div class="ei-num">3</div><div class="ei-arabic">كَيْفَ حالُكَ ؟</div><div class="ei-latin">Kayfa ḥāluka?</div><div class="ei-id">Apa kabarmu? → (jawablah)</div></div>
+    </div>
+  </div>
+
+  <!-- Lesson 2 -->
+  <div class="lesson" id="l2">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٢ — Pelajaran 2</div>
+      <div class="lesson-title-ar">مِنْ أيْنَ أنْتَ ؟</div>
+      <div class="lesson-subtitle">Dari Mana Asalmu? / Kebangsaan</div>
+    </div>
+
+    <div class="dialogue-title">الحوار الثاني (أ) — Dialog 2 (a)</div>
+    <div class="dialogue">
+      <div class="dialogue-line">
+        <div class="dl-speaker">مُحَمَّد — Muhammad</div>
+        <div class="dl-arabic">مِنْ أيْنَ أنْتَ ؟</div>
+        <div class="dl-latin">Min ayna anta?</div>
+        <div class="dl-id">Dari mana kamu berasal?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">شَريف — Syarif</div>
+        <div class="dl-arabic">أنا مِنْ باكِسْتان .</div>
+        <div class="dl-latin">Anā min Bākistān.</div>
+        <div class="dl-id">Saya dari Pakistan.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">مُحَمَّد — Muhammad</div>
+        <div class="dl-arabic">هَلْ أنْتَ باكِسْتانيّ ؟</div>
+        <div class="dl-latin">Hal anta Bākistāniyy?</div>
+        <div class="dl-id">Apakah kamu orang Pakistan?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">شَريف — Syarif</div>
+        <div class="dl-arabic">نَعَمْ ، أنا باكِسْتانيّ . وَما جِنْسِيَّتُكَ أنْتَ ؟</div>
+        <div class="dl-latin">Naʿam, anā Bākistāniyy. Wa mā jinsiyyatuka anta?</div>
+        <div class="dl-id">Ya, saya orang Pakistan. Dan apa kebangsaanmu?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">مُحَمَّد — Muhammad</div>
+        <div class="dl-arabic">أنا تُرْكِيّ . أنا مِنْ تُرْكِيا .</div>
+        <div class="dl-latin">Anā Turkiyy. Anā min Turkiyā.</div>
+        <div class="dl-id">Saya orang Turki. Saya dari Turki.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">شَريف — Syarif</div>
+        <div class="dl-arabic">أهْلاً وَسَهْلاً .</div>
+        <div class="dl-latin">Ahlan wa sahlan.</div>
+        <div class="dl-id">Selamat datang.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Negara & Kebangsaan</div>
+    <table class="arabic-table">
+      <thead><tr><th>Negara (البلد)</th><th>Transliterasi</th><th>Kebangsaan (lk.)</th><th>Kebangsaan (pr.)</th></tr></thead>
+      <tbody>
+        <tr><td class="ar">باكِسْتان</td><td class="lat">Bākistān</td><td class="ar">باكِسْتانيّ</td><td class="ar">باكِسْتانيَّة</td></tr>
+        <tr><td class="ar">تُرْكِيا</td><td class="lat">Turkiyā</td><td class="ar">تُرْكِيّ</td><td class="ar">تُرْكِيَّة</td></tr>
+        <tr><td class="ar">مِصْر</td><td class="lat">Miṣr</td><td class="ar">مِصْريّ</td><td class="ar">مِصْريَّة</td></tr>
+        <tr><td class="ar">سوريا</td><td class="lat">Sūriyā</td><td class="ar">سوريّ</td><td class="ar">سوريَّة</td></tr>
+        <tr><td class="ar">إندونيسيا</td><td class="lat">Indūnīsiyā</td><td class="ar">إندونيسيّ</td><td class="ar">إندونيسيَّة</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Lesson 3 -->
+  <div class="lesson" id="l3">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٣ — Pelajaran 3</div>
+      <div class="lesson-title-ar">تَقْديم الآخَرين</div>
+      <div class="lesson-subtitle">Memperkenalkan Orang Lain</div>
+    </div>
+
+    <div class="dialogue-title">الحوار الثالث (أ) — Dialog 3 (a)</div>
+    <div class="dialogue">
+      <div class="dialogue-line">
+        <div class="dl-speaker">أحْمَد — Ahmad</div>
+        <div class="dl-arabic">هٰذا أخي . هُوَ مُدَرِّسٌ .</div>
+        <div class="dl-latin">Hādhā akhī. Huwa mudarrisun.</div>
+        <div class="dl-id">Ini saudaraku. Dia seorang guru.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">بَدْر — Badr</div>
+        <div class="dl-arabic">أهْلاً وَسَهْلاً .</div>
+        <div class="dl-latin">Ahlan wa sahlan.</div>
+        <div class="dl-id">Selamat datang.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">أحْمَد — Ahmad</div>
+        <div class="dl-arabic">هٰذا صَديقي . هُوَ مُهَنْدِسٌ .</div>
+        <div class="dl-latin">Hādhā ṣadīqī. Huwa muhandisun.</div>
+        <div class="dl-id">Ini temanku. Dia seorang insinyur.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">أحْمَد — Ahmad</div>
+        <div class="dl-arabic">مَعَ السَّلامَة .</div>
+        <div class="dl-latin">Maʿa as-salāma.</div>
+        <div class="dl-id">Sampai jumpa.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Orang & Profesi</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">هٰذا</span><div class="vi-latin">Hādhā</div><div class="vi-id">Ini (lk.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">هٰذِهِ</span><div class="vi-latin">Hādhihi</div><div class="vi-id">Ini (pr.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">هُوَ</span><div class="vi-latin">Huwa</div><div class="vi-id">Dia (lk.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">هِيَ</span><div class="vi-latin">Hiya</div><div class="vi-id">Dia (pr.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">أخ</span><div class="vi-latin">Akh</div><div class="vi-id">Saudara laki-laki</div></div>
+      <div class="vocab-item"><span class="vi-arabic">أُخْت</span><div class="vi-latin">Ukht</div><div class="vi-id">Saudara perempuan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">مُدَرِّس</span><div class="vi-latin">Mudarris</div><div class="vi-id">Guru (lk.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">طالِب</span><div class="vi-latin">Ṭālib</div><div class="vi-id">Pelajar (lk.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">طَبيب</span><div class="vi-latin">Ṭabīb</div><div class="vi-id">Dokter (lk.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">مُهَنْدِس</span><div class="vi-latin">Muhandis</div><div class="vi-id">Insinyur (lk.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">مَعَ السَّلامَة</span><div class="vi-latin">Maʿa as-salāma</div><div class="vi-id">Sampai jumpa</div></div>
+      <div class="vocab-item"><span class="vi-arabic">أهْلاً وَسَهْلاً</span><div class="vi-latin">Ahlan wa sahlan</div><div class="vi-id">Selamat datang</div></div>
+    </div>
+  </div>
+
+  <!-- Lesson 4 -->
+  <div class="lesson" id="l4">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٤ — Pelajaran 4</div>
+      <div class="lesson-title-ar">الأعداد ١–٥</div>
+      <div class="lesson-subtitle">Angka 1–5</div>
+    </div>
+    <div class="numbers-grid">
+      <div class="number-card"><div class="num-ar">١</div><div class="num-word">واحِد</div><div class="num-lat">Wāḥid</div></div>
+      <div class="number-card"><div class="num-ar">٢</div><div class="num-word">اِثنان</div><div class="num-lat">Ithnān</div></div>
+      <div class="number-card"><div class="num-ar">٣</div><div class="num-word">ثَلاثَة</div><div class="num-lat">Thalātha</div></div>
+      <div class="number-card"><div class="num-ar">٤</div><div class="num-word">أرْبَعَة</div><div class="num-lat">Arbaʿa</div></div>
+      <div class="number-card"><div class="num-ar">٥</div><div class="num-word">خَمْسَة</div><div class="num-lat">Khamsa</div></div>
+    </div>
+  </div>
+
+  <!-- Lesson 5 -->
+  <div class="lesson" id="l5">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٥ — Pelajaran 5</div>
+      <div class="lesson-title-ar">التَّراكيبُ النَّحْويَّة</div>
+      <div class="lesson-subtitle">Ringkasan Tata Bahasa</div>
+    </div>
+    <div class="grammar-box">
+      <h4>1. Kata Ganti Orang (الضمائر)</h4>
+      <table class="arabic-table">
+        <thead><tr><th>Arab</th><th>Transliterasi</th><th>Indonesia</th><th>Penggunaan</th></tr></thead>
+        <tbody>
+          <tr><td class="ar">أنا</td><td class="lat">Anā</td><td class="idn">Saya</td><td class="idn">أنا طالِب / أنا طالِبَة</td></tr>
+          <tr><td class="ar">أنْتَ</td><td class="lat">Anta</td><td class="idn">Kamu (lk.)</td><td class="idn">أنْتَ مُدَرِّس</td></tr>
+          <tr><td class="ar">أنْتِ</td><td class="lat">Anti</td><td class="idn">Kamu (pr.)</td><td class="idn">أنْتِ مُدَرِّسَة</td></tr>
+          <tr><td class="ar">هُوَ</td><td class="lat">Huwa</td><td class="idn">Dia (lk.)</td><td class="idn">هُوَ طَبيب</td></tr>
+          <tr><td class="ar">هِيَ</td><td class="lat">Hiya</td><td class="idn">Dia (pr.)</td><td class="idn">هِيَ طَبيبَة</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grammar-box">
+      <h4>2. Kata Tunjuk (أسماء الإشارة)</h4>
+      <table class="arabic-table">
+        <thead><tr><th>Arab</th><th>Transliterasi</th><th>Indonesia</th><th>Contoh</th></tr></thead>
+        <tbody>
+          <tr><td class="ar">هٰذا</td><td class="lat">Hādhā</td><td class="idn">Ini (lk.)</td><td class="idn">هٰذا أخي = Ini saudaraku</td></tr>
+          <tr><td class="ar">هٰذِهِ</td><td class="lat">Hādhihi</td><td class="idn">Ini (pr.)</td><td class="idn">هٰذِهِ أُخْتي = Ini saudariku</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grammar-box">
+      <h4>3. Pola Kalimat Utama</h4>
+      <table class="arabic-table">
+        <thead><tr><th>#</th><th>Arab</th><th>Transliterasi</th><th>Indonesia</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="ar">أنا طالِب / طالِبَة</td><td class="lat">Anā ṭālib / ṭāliba</td><td class="idn">Saya seorang pelajar (lk./pr.)</td></tr>
+          <tr><td>2</td><td class="ar">أنا مِنْ + بَلَد</td><td class="lat">Anā min + [negara]</td><td class="idn">Saya dari [negara]</td></tr>
+          <tr><td>3</td><td class="ar">مِنْ أيْنَ أنْتَ/أنْتِ ؟</td><td class="lat">Min ayna anta/anti?</td><td class="idn">Dari mana asalmu? (lk./pr.)</td></tr>
+          <tr><td>4</td><td class="ar">ما جِنْسِيَّتُكَ ؟</td><td class="lat">Mā jinsiyyatuka?</td><td class="idn">Apa kebangsaanmu?</td></tr>
+          <tr><td>5</td><td class="ar">هٰذا أخي / صَديقي</td><td class="lat">Hādhā akhī / ṣadīqī</td><td class="idn">Ini saudara/temanku (lk.)</td></tr>
+          <tr><td>6</td><td class="ar">اسْمي + اسم</td><td class="lat">Ismī + [nama]</td><td class="idn">Namaku [nama]</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Lesson 6 -->
+  <div class="lesson" id="l6">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٦ — Pelajaran 6</div>
+      <div class="lesson-title-ar">الأصْوات</div>
+      <div class="lesson-subtitle">Bunyi Huruf: خ (Khā')</div>
+    </div>
+    <div class="grammar-box">
+      <h4>Fokus Bunyi: خ (Khā')</h4>
+      <p style="font-size:0.85rem; color:var(--text-dim); margin-bottom:1rem;">Huruf خ (Khā') adalah konsonan frikatif uvular nirsuara, mirip "kh" dalam bahasa Indonesia (seperti dalam "akhir") atau "ch" dalam bahasa Jerman "Bach".</p>
+      <div class="vocab-grid">
+        <div class="vocab-item"><span class="vi-arabic">خالد</span><div class="vi-latin">Khālid</div><div class="vi-id">(nama diri)</div></div>
+        <div class="vocab-item"><span class="vi-arabic">خَليل</span><div class="vi-latin">Khalīl</div><div class="vi-id">(nama diri)</div></div>
+        <div class="vocab-item"><span class="vi-arabic">بِخَيْر</span><div class="vi-latin">Bi-khayr</div><div class="vi-id">Baik / Sehat</div></div>
+        <div class="vocab-item"><span class="vi-arabic">أخ</span><div class="vi-latin">Akh</div><div class="vi-id">Saudara laki-laki</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lesson 9 -->
+  <div class="lesson" id="l9">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٩ — Pelajaran 9</div>
+      <div class="lesson-title-ar">الكِتابَة: أ ، د ، ذ</div>
+      <div class="lesson-subtitle">Menulis: Huruf أ، د، ذ</div>
+    </div>
+    <div class="writing-grid">
+      <div class="letter-card"><div class="lc-name">Alif (Hamzah)</div><div class="lc-main">أ</div><div class="lc-forms">أ   ـأ</div></div>
+      <div class="letter-card"><div class="lc-name">Dāl</div><div class="lc-main">د</div><div class="lc-forms">د   ـد</div></div>
+      <div class="letter-card"><div class="lc-name">Dhāl</div><div class="lc-main">ذ</div><div class="lc-forms">ذ   ـذ</div></div>
+    </div>
+    <div class="vocab-title">Kata-kata Latihan</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">أنا</span><div class="vi-latin">Anā</div><div class="vi-id">Saya</div></div>
+      <div class="vocab-item"><span class="vi-arabic">دار</span><div class="vi-latin">Dār</div><div class="vi-id">Rumah</div></div>
+      <div class="vocab-item"><span class="vi-arabic">مُدَرِّس</span><div class="vi-latin">Mudarris</div><div class="vi-id">Guru</div></div>
+      <div class="vocab-item"><span class="vi-arabic">ذَهَبَ</span><div class="vi-latin">Dhahaba</div><div class="vi-id">Dia pergi</div></div>
+      <div class="vocab-item"><span class="vi-arabic">هٰذِهِ</span><div class="vi-latin">Hādhihi</div><div class="vi-id">Ini (pr.)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     UNIT 2 — FAMILY
+═══════════════════════════════════════════ -->
+<section id="unit2" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">الوحدة ٢ — Unit 2</div>
+    <div class="unit-arabic-title">الأُسْرَة</div>
+    <div class="unit-latin">Al-Usra</div>
+    <div class="unit-id">Keluarga</div>
+  </div>
+
+  <div class="lesson-toc">
+    <span>Pelajaran:</span>
+    <a class="toc-link" href="#l10">10 Foto Keluarga</a>
+    <a class="toc-link" href="#l11">11 Keluarga Nabi</a>
+    <a class="toc-link" href="#l12">12 Rutinitas Pagi</a>
+    <a class="toc-link" href="#l13">13 Angka 6–10</a>
+    <a class="toc-link" href="#l14">14 Tata Bahasa</a>
+  </div>
+
+  <div class="lesson" id="l10">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ١٠ — Pelajaran 10</div>
+      <div class="lesson-title-ar">صورَةُ الأُسْرَة</div>
+      <div class="lesson-subtitle">Foto Keluargaku</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line">
+        <div class="dl-speaker">عَمّار — Ammar</div>
+        <div class="dl-arabic">ما شاءَ الله ! مَنْ هٰذا ؟</div>
+        <div class="dl-latin">Mā shā'a Allāh! Man hādhā?</div>
+        <div class="dl-id">Masya Allah! Siapa ini?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">عَلِيّ — Ali</div>
+        <div class="dl-arabic">هٰذا والِدي عَدْنان وَهُوَ مُهَنْدِسٌ .</div>
+        <div class="dl-latin">Hādhā wālidī ʿAdnān wa huwa muhandisun.</div>
+        <div class="dl-id">Ini ayahku Adnan, dia seorang insinyur.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">عَمّار — Ammar</div>
+        <div class="dl-arabic">وَمَنْ هٰذِهِ ؟</div>
+        <div class="dl-latin">Wa man hādhihi?</div>
+        <div class="dl-id">Dan siapa ini?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">عَلِيّ — Ali</div>
+        <div class="dl-arabic">هٰذِهِ والِدَتي سَعيدَة وَهِيَ طَبيبَة .</div>
+        <div class="dl-latin">Hādhihi wālidatī Saʿīda wa hiya ṭabība.</div>
+        <div class="dl-id">Ini ibuku Saida, dia seorang dokter.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">عَلِيّ — Ali</div>
+        <div class="dl-arabic">هٰذا أخي عيسى وَهُوَ طالِبٌ .</div>
+        <div class="dl-latin">Hādhā akhī ʿĪsā wa huwa ṭālibun.</div>
+        <div class="dl-id">Ini saudaraku Isa, dia seorang pelajar.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">عَلِيّ — Ali</div>
+        <div class="dl-arabic">هٰذِهِ أُخْتي عَبْلَة وَهِيَ مُعَلِّمَة .</div>
+        <div class="dl-latin">Hādhihi ukhtī ʿAbla wa hiya muʿallima.</div>
+        <div class="dl-id">Ini saudariku Abla, dia seorang guru.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">عَلِيّ — Ali</div>
+        <div class="dl-arabic">وَهٰذا جَدّي . وَهٰذِهِ جَدَّتي .</div>
+        <div class="dl-latin">Wa hādhā jaddī. Wa hādhihi jaddatī.</div>
+        <div class="dl-id">Dan ini kakekku. Dan ini nenekku.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Kosakata Keluarga</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">أُسْرَة</span><div class="vi-latin">Usra</div><div class="vi-id">Keluarga</div></div>
+      <div class="vocab-item"><span class="vi-arabic">صورَة</span><div class="vi-latin">Ṣūra</div><div class="vi-id">Foto / Gambar</div></div>
+      <div class="vocab-item"><span class="vi-arabic">والِد</span><div class="vi-latin">Wālid</div><div class="vi-id">Ayah</div></div>
+      <div class="vocab-item"><span class="vi-arabic">والِدَة</span><div class="vi-latin">Wālida</div><div class="vi-id">Ibu</div></div>
+      <div class="vocab-item"><span class="vi-arabic">أب</span><div class="vi-latin">Ab</div><div class="vi-id">Ayah</div></div>
+      <div class="vocab-item"><span class="vi-arabic">أُمّ</span><div class="vi-latin">Umm</div><div class="vi-id">Ibu</div></div>
+      <div class="vocab-item"><span class="vi-arabic">اِبْن</span><div class="vi-latin">Ibn</div><div class="vi-id">Anak laki-laki</div></div>
+      <div class="vocab-item"><span class="vi-arabic">اِبْنَة</span><div class="vi-latin">Ibna</div><div class="vi-id">Anak perempuan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">جَدّ</span><div class="vi-latin">Jadd</div><div class="vi-id">Kakek</div></div>
+      <div class="vocab-item"><span class="vi-arabic">جَدَّة</span><div class="vi-latin">Jadda</div><div class="vi-id">Nenek</div></div>
+      <div class="vocab-item"><span class="vi-arabic">عَمّ</span><div class="vi-latin">ʿAmm</div><div class="vi-id">Paman (ayah)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">عَمَّة</span><div class="vi-latin">ʿAmma</div><div class="vi-id">Bibi (ayah)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">مَنْ</span><div class="vi-latin">Man</div><div class="vi-id">Siapa?</div></div>
+      <div class="vocab-item"><span class="vi-arabic">ما شاءَ الله</span><div class="vi-latin">Mā shā'a Allāh</div><div class="vi-id">Masya Allah</div></div>
+    </div>
+  </div>
+
+  <div class="lesson" id="l11">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ١١ — Pelajaran 11</div>
+      <div class="lesson-title-ar">أُسْرَة الرَّسول ﷺ</div>
+      <div class="lesson-subtitle">Keluarga Nabi ﷺ</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line">
+        <div class="dl-speaker">عُثْمان — Utsman</div>
+        <div class="dl-arabic">نَعَمْ ، هٰذِهِ أُسْرَةُ الرَّسولِ ﷺ .</div>
+        <div class="dl-latin">Naʿam, hādhihi usratu ar-Rasūli ﷺ.</div>
+        <div class="dl-id">Ya, ini keluarga Rasulullah ﷺ.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">عُمَر — Umar</div>
+        <div class="dl-arabic">صَلّى اللهُ عَلَيْهِ وَسَلَّمَ .</div>
+        <div class="dl-latin">Ṣallā Allāhu ʿalayhi wa sallam.</div>
+        <div class="dl-id">Semoga Allah mencurahkan shalawat dan salam kepadanya.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">عُثْمان — Utsman</div>
+        <div class="dl-arabic">هٰذا والِدُهُ عَبْدُ الله .</div>
+        <div class="dl-latin">Hādhā wāliduhu ʿAbdullāh.</div>
+        <div class="dl-id">Ini ayah beliau, Abdullah.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">عُمَر — Umar</div>
+        <div class="dl-arabic">وَهٰذِهِ والِدَتُهُ آمِنَة .</div>
+        <div class="dl-latin">Wa hādhihi wālidatuhu Āmina.</div>
+        <div class="dl-id">Dan ini ibu beliau, Aminah.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Sufiks Kepemilikan</div>
+    <table class="arabic-table">
+      <thead><tr><th>Hubungan</th><th>Milikku (ـي)</th><th>Miliknya lk. (ـه)</th><th>Miliknya pr. (ـها)</th></tr></thead>
+      <tbody>
+        <tr><td class="idn">Ayah</td><td class="ar">والِدي</td><td class="ar">والِدُهُ</td><td class="ar">والِدُها</td></tr>
+        <tr><td class="idn">Ibu</td><td class="ar">والِدَتي</td><td class="ar">والِدَتُهُ</td><td class="ar">والِدَتُها</td></tr>
+        <tr><td class="idn">Saudara lk.</td><td class="ar">أخي</td><td class="ar">أخوهُ</td><td class="ar">أخوها</td></tr>
+        <tr><td class="idn">Saudara pr.</td><td class="ar">أُخْتي</td><td class="ar">أُخْتُهُ</td><td class="ar">أُخْتُها</td></tr>
+        <tr><td class="idn">Anak lk.</td><td class="ar">اِبْني</td><td class="ar">اِبْنُهُ</td><td class="ar">اِبْنُها</td></tr>
+        <tr><td class="idn">Kakek</td><td class="ar">جَدّي</td><td class="ar">جَدُّهُ</td><td class="ar">جَدُّها</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="lesson" id="l12">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ١٢ — Pelajaran 12</div>
+      <div class="lesson-title-ar">رُوتين الصَّباح — صَلاة الفَجْر</div>
+      <div class="lesson-subtitle">Rutinitas Pagi — Shalat Subuh</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line">
+        <div class="dl-speaker">الأُمّ — Ibu</div>
+        <div class="dl-arabic">هٰذا أذانُ الفَجْرِ .</div>
+        <div class="dl-latin">Hādhā adhānu al-fajr.</div>
+        <div class="dl-id">Ini adzan Subuh.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">الأب — Ayah</div>
+        <div class="dl-arabic">اللهُ أكْبَرُ . أيْنَ الأوْلادُ ؟</div>
+        <div class="dl-latin">Allāhu akbar. Ayna al-awlādu?</div>
+        <div class="dl-id">Allahu Akbar. Di mana anak-anak?</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">الأُمّ — Ibu</div>
+        <div class="dl-arabic">سَعْدٌ في الحَمّامِ يَتَوَضَّأُ .</div>
+        <div class="dl-latin">Saʿdun fī al-ḥammāmi yatawḍḍa'u.</div>
+        <div class="dl-id">Sa'ad sedang di kamar mandi, berwudu.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">الأُمّ — Ibu</div>
+        <div class="dl-arabic">سَعيدٌ في الغُرْفَةِ يَقْرَأُ القُرْآنَ .</div>
+        <div class="dl-latin">Saʿīdun fī al-ghurfati yaqra'u al-Qur'ān.</div>
+        <div class="dl-id">Said sedang di kamar, membaca Al-Quran.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">الأُمّ — Ibu</div>
+        <div class="dl-arabic">سَعيدَةُ في المُصَلّى تُصَلّي .</div>
+        <div class="dl-latin">Saʿīdatu fī al-muṣallā tuṣallī.</div>
+        <div class="dl-id">Saida sedang di mushalla, shalat.</div>
+      </div>
+      <div class="dialogue-line">
+        <div class="dl-speaker">الأب — Ayah</div>
+        <div class="dl-arabic">هَيّا بِنا إلى المَسْجِدِ .</div>
+        <div class="dl-latin">Hayyā binā ilā al-masjidi.</div>
+        <div class="dl-id">Ayo kita pergi ke masjid.</div>
+      </div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Kosakata</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">مَسْجِد</span><div class="vi-latin">Masjid</div><div class="vi-id">Masjid</div></div>
+      <div class="vocab-item"><span class="vi-arabic">مُصَلّى</span><div class="vi-latin">Muṣallā</div><div class="vi-id">Tempat shalat</div></div>
+      <div class="vocab-item"><span class="vi-arabic">القُرْآن</span><div class="vi-latin">Al-Qur'ān</div><div class="vi-id">Al-Quran</div></div>
+      <div class="vocab-item"><span class="vi-arabic">أذان</span><div class="vi-latin">Adhān</div><div class="vi-id">Adzan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الفَجْر</span><div class="vi-latin">Al-Fajr</div><div class="vi-id">Subuh</div></div>
+      <div class="vocab-item"><span class="vi-arabic">حَمّام</span><div class="vi-latin">Ḥammām</div><div class="vi-id">Kamar mandi</div></div>
+      <div class="vocab-item"><span class="vi-arabic">غُرْفَة</span><div class="vi-latin">Ghurfa</div><div class="vi-id">Kamar</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يَتَوَضَّأُ</span><div class="vi-latin">Yatawḍḍa'u</div><div class="vi-id">Dia berwudu</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يَقْرَأُ</span><div class="vi-latin">Yaqra'u</div><div class="vi-id">Dia membaca</div></div>
+      <div class="vocab-item"><span class="vi-arabic">هَيّا بِنا</span><div class="vi-latin">Hayyā binā</div><div class="vi-id">Ayo kita pergi</div></div>
+    </div>
+  </div>
+
+  <div class="lesson" id="l13">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ١٣ — Pelajaran 13</div>
+      <div class="lesson-title-ar">الأعداد ٦–١٠</div>
+      <div class="lesson-subtitle">Angka 6–10</div>
+    </div>
+    <div class="numbers-grid">
+      <div class="number-card"><div class="num-ar">٦</div><div class="num-word">سِتَّة</div><div class="num-lat">Sitta</div></div>
+      <div class="number-card"><div class="num-ar">٧</div><div class="num-word">سَبْعَة</div><div class="num-lat">Sabʿa</div></div>
+      <div class="number-card"><div class="num-ar">٨</div><div class="num-word">ثَمانِيَة</div><div class="num-lat">Thamāniya</div></div>
+      <div class="number-card"><div class="num-ar">٩</div><div class="num-word">تِسْعَة</div><div class="num-lat">Tisʿa</div></div>
+      <div class="number-card"><div class="num-ar">١٠</div><div class="num-word">عَشَرَة</div><div class="num-lat">ʿAshara</div></div>
+    </div>
+  </div>
+
+  <div class="lesson" id="l14">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ١٤–١٨ — Pelajaran 14–18</div>
+      <div class="lesson-title-ar">الكتابة: ع ، غ</div>
+      <div class="lesson-subtitle">Menulis: Huruf ع، غ</div>
+    </div>
+    <div class="writing-grid">
+      <div class="letter-card"><div class="lc-name">ʿAyn</div><div class="lc-main">ع</div><div class="lc-forms">ع   ـع   ـعـ   عـ</div></div>
+      <div class="letter-card"><div class="lc-name">Ghayn</div><div class="lc-main">غ</div><div class="lc-forms">غ   ـغ   ـغـ   غـ</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     UNIT 3 — HOUSING
+═══════════════════════════════════════════ -->
+<section id="unit3" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">الوحدة ٣ — Unit 3</div>
+    <div class="unit-arabic-title">السَّكَنُ</div>
+    <div class="unit-latin">As-Sakan</div>
+    <div class="unit-id">Tempat Tinggal</div>
+  </div>
+  <div class="lesson-toc">
+    <a class="toc-link" href="#l19">19 Di Mana Tinggal?</a>
+    <a class="toc-link" href="#l20">20 Menyewa</a>
+    <a class="toc-link" href="#l21">21 Perabotan</a>
+    <a class="toc-link" href="#l22">22 Tata Bahasa</a>
+  </div>
+  <div class="lesson" id="l19">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ١٩ — Pelajaran 19</div>
+      <div class="lesson-title-ar">أيْنَ تَسْكُنُ ؟</div>
+      <div class="lesson-subtitle">Di Mana Kamu Tinggal?</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line"><div class="dl-speaker">أحْمَد — Ahmad</div><div class="dl-arabic">أيْنَ تَسْكُنُ ؟</div><div class="dl-latin">Ayna taskunu?</div><div class="dl-id">Di mana kamu tinggal?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">حَسّان — Hassan</div><div class="dl-arabic">أسْكُنُ في حَيِّ المَطارِ . وَأيْنَ تَسْكُنُ أنْتَ ؟</div><div class="dl-latin">Askunu fī ḥayyi al-maṭār. Wa ayna taskunu anta?</div><div class="dl-id">Saya tinggal di kawasan bandara. Dan di mana kamu tinggal?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">أحْمَد — Ahmad</div><div class="dl-arabic">أسْكُنُ في حَيِّ الجامِعَةِ .</div><div class="dl-latin">Askunu fī ḥayyi al-jāmiʿa.</div><div class="dl-id">Saya tinggal di kawasan universitas.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">حَسّان — Hassan</div><div class="dl-arabic">هَلْ تَسْكُنُ في بَيْتٍ ؟</div><div class="dl-latin">Hal taskunu fī baytin?</div><div class="dl-id">Apakah kamu tinggal di rumah?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">أحْمَد — Ahmad</div><div class="dl-arabic">نَعَمْ ، أسْكُنُ في بَيْتٍ .</div><div class="dl-latin">Naʿam, askunu fī baytin.</div><div class="dl-id">Ya, saya tinggal di rumah.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">حَسّان — Hassan</div><div class="dl-arabic">لا ، أسْكُنُ في شَقَّةٍ .</div><div class="dl-latin">Lā, askunu fī shaqqatin.</div><div class="dl-id">Tidak, saya tinggal di apartemen.</div></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Kosakata Tempat Tinggal</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">بَيْت</span><div class="vi-latin">Bayt</div><div class="vi-id">Rumah</div></div>
+      <div class="vocab-item"><span class="vi-arabic">شَقَّة</span><div class="vi-latin">Shaqqa</div><div class="vi-id">Apartemen</div></div>
+      <div class="vocab-item"><span class="vi-arabic">حَيّ</span><div class="vi-latin">Ḥayy</div><div class="vi-id">Kawasan / Lingkungan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">رَقْم</span><div class="vi-latin">Raqm</div><div class="vi-id">Nomor</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يَسْكُنُ</span><div class="vi-latin">Yaskunu</div><div class="vi-id">Dia tinggal</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الجامِعَة</span><div class="vi-latin">Al-Jāmiʿa</div><div class="vi-id">Universitas</div></div>
+      <div class="vocab-item"><span class="vi-arabic">المَطار</span><div class="vi-latin">Al-Maṭār</div><div class="vi-id">Bandara</div></div>
+      <div class="vocab-item"><span class="vi-arabic">لا</span><div class="vi-latin">Lā</div><div class="vi-id">Tidak</div></div>
+    </div>
+  </div>
+
+  <div class="lesson" id="l20">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٢٠ — Pelajaran 20</div>
+      <div class="lesson-title-ar">إيجارُ شَقَّة</div>
+      <div class="lesson-subtitle">Menyewa Apartemen</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line"><div class="dl-speaker">المُسْتَأجِر — Penyewa</div><div class="dl-arabic">أُريدُ شَقَّةً مِنْ فَضْلِكَ .</div><div class="dl-latin">Urīdu shaqqatan min faḍlika.</div><div class="dl-id">Saya ingin sebuah apartemen, tolong.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُؤَجِّر — Pemilik</div><div class="dl-arabic">لَدَيْنا شَقَّةٌ جَميلَةٌ .</div><div class="dl-latin">Ladaynā shaqqatun jamīlatun.</div><div class="dl-id">Kami punya apartemen yang bagus.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُسْتَأجِر — Penyewa</div><div class="dl-arabic">كَمْ غُرْفَةً في الشَّقَّةِ ؟</div><div class="dl-latin">Kam ghurfatan fī ash-shaqqati?</div><div class="dl-id">Berapa kamar di apartemen itu?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُؤَجِّر — Pemilik</div><div class="dl-arabic">في الشَّقَّةِ خَمْسُ غُرَفٍ .</div><div class="dl-latin">Fī ash-shaqqati khamsu ghurafin.</div><div class="dl-id">Di apartemen ada lima kamar.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُسْتَأجِر — Penyewa</div><div class="dl-arabic">في أيِّ دَوْرٍ الشَّقَّةُ ؟</div><div class="dl-latin">Fī ayyi dawrin ash-shaqqatu?</div><div class="dl-id">Apartemennya ada di lantai berapa?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُؤَجِّر — Pemilik</div><div class="dl-arabic">الشَّقَّةُ في الدَّوْرِ الخامِسِ .</div><div class="dl-latin">Ash-shaqqatu fī ad-dawri al-khāmisi.</div><div class="dl-id">Apartemennya ada di lantai lima.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُؤَجِّر — Pemilik</div><div class="dl-arabic">تَفَضَّلْ ، اُدْخُلْ .</div><div class="dl-latin">Tafaḍḍal, udkhul.</div><div class="dl-id">Silakan, masuk.</div></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Kosakata Menyewa</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">أُريدُ</span><div class="vi-latin">Urīdu</div><div class="vi-id">Saya ingin</div></div>
+      <div class="vocab-item"><span class="vi-arabic">مِنْ فَضْلِكَ</span><div class="vi-latin">Min faḍlika</div><div class="vi-id">Tolong / Silakan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">جَميل</span><div class="vi-latin">Jamīl</div><div class="vi-id">Bagus / Indah (lk.)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">كَمْ</span><div class="vi-latin">Kam</div><div class="vi-id">Berapa?</div></div>
+      <div class="vocab-item"><span class="vi-arabic">غُرَف</span><div class="vi-latin">Ghuraf</div><div class="vi-id">Kamar-kamar (jamak)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">دَوْر</span><div class="vi-latin">Dawr</div><div class="vi-id">Lantai / Tingkat</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الخامِس</span><div class="vi-latin">Al-Khāmis</div><div class="vi-id">Yang kelima</div></div>
+      <div class="vocab-item"><span class="vi-arabic">تَفَضَّلْ</span><div class="vi-latin">Tafaḍḍal</div><div class="vi-id">Silakan</div></div>
+    </div>
+  </div>
+
+  <div class="lesson" id="l21">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٢١ — Pelajaran 21</div>
+      <div class="lesson-title-ar">شِراءُ الأثاث</div>
+      <div class="lesson-subtitle">Membeli Perabotan</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line"><div class="dl-speaker">البائِع — Penjual</div><div class="dl-arabic">أيُّ خِدْمَةٍ .</div><div class="dl-latin">Ayyu khidmatin.</div><div class="dl-id">Ada yang bisa dibantu?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُشْتَري — Pembeli</div><div class="dl-arabic">أُريدُ بَعْضَ الأثاثِ .</div><div class="dl-latin">Urīdu baʿḍa al-athāthi.</div><div class="dl-id">Saya ingin beberapa perabotan.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">البائِع — Penjual</div><div class="dl-arabic">ماذا تُريدُ لِغُرْفَةِ النَّوْمِ ؟</div><div class="dl-latin">Mādhā turīdu li-ghurfati an-nawmi?</div><div class="dl-id">Apa yang kamu inginkan untuk kamar tidur?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُشْتَري — Pembeli</div><div class="dl-arabic">أُريدُ سَريراً وَسِتارَةً .</div><div class="dl-latin">Urīdu sarīran wa sitāratan.</div><div class="dl-id">Saya ingin tempat tidur dan tirai.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">البائِع — Penjual</div><div class="dl-arabic">وَماذا تُريدُ لِغُرْفَةِ الجُلوسِ ؟</div><div class="dl-latin">Wa mādhā turīdu li-ghurfati al-julūsi?</div><div class="dl-id">Dan apa yang kamu inginkan untuk ruang tamu?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُشْتَري — Pembeli</div><div class="dl-arabic">أُريدُ أريكَةً وَسَجّادَةً .</div><div class="dl-latin">Urīdu arīkatan wa sajjādatan.</div><div class="dl-id">Saya ingin sofa dan karpet.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">البائِع — Penjual</div><div class="dl-arabic">وَماذا تُريدُ لِلْمَطْبَخِ ؟</div><div class="dl-latin">Wa mādhā turīdu lil-maṭbakhi?</div><div class="dl-id">Dan apa yang kamu inginkan untuk dapur?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُشْتَري — Pembeli</div><div class="dl-arabic">أُريدُ فُرْناً وَثَلّاجَةً .</div><div class="dl-latin">Urīdu furnan wa thallājatan.</div><div class="dl-id">Saya ingin oven dan kulkas.</div></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Perabotan & Ruangan</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">أثاث</span><div class="vi-latin">Athāth</div><div class="vi-id">Perabotan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">غُرْفَة نَوْم</span><div class="vi-latin">Ghurfat nawm</div><div class="vi-id">Kamar tidur</div></div>
+      <div class="vocab-item"><span class="vi-arabic">غُرْفَة جُلوس</span><div class="vi-latin">Ghurfat julūs</div><div class="vi-id">Ruang tamu</div></div>
+      <div class="vocab-item"><span class="vi-arabic">مَطْبَخ</span><div class="vi-latin">Maṭbakh</div><div class="vi-id">Dapur</div></div>
+      <div class="vocab-item"><span class="vi-arabic">سَرير</span><div class="vi-latin">Sarīr</div><div class="vi-id">Tempat tidur</div></div>
+      <div class="vocab-item"><span class="vi-arabic">سِتارَة</span><div class="vi-latin">Sitāra</div><div class="vi-id">Tirai / Gorden</div></div>
+      <div class="vocab-item"><span class="vi-arabic">أريكَة</span><div class="vi-latin">Arīka</div><div class="vi-id">Sofa</div></div>
+      <div class="vocab-item"><span class="vi-arabic">سَجّادَة</span><div class="vi-latin">Sajjāda</div><div class="vi-id">Karpet</div></div>
+      <div class="vocab-item"><span class="vi-arabic">فُرْن</span><div class="vi-latin">Furn</div><div class="vi-id">Oven / Kompor</div></div>
+      <div class="vocab-item"><span class="vi-arabic">ثَلّاجَة</span><div class="vi-latin">Thallāja</div><div class="vi-id">Kulkas</div></div>
+      <div class="vocab-item"><span class="vi-arabic">سَخّان</span><div class="vi-latin">Sakhkhān</div><div class="vi-id">Pemanas air</div></div>
+      <div class="vocab-item"><span class="vi-arabic">مِرْآة</span><div class="vi-latin">Mir'āh</div><div class="vi-id">Cermin</div></div>
+    </div>
+  </div>
+
+  <div class="lesson" id="l22">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٢٢–٢٧ — Pelajaran 22–27</div>
+      <div class="lesson-title-ar">التراكيب والأعداد الترتيبية</div>
+      <div class="lesson-subtitle">Tata Bahasa & Bilangan Urut</div>
+    </div>
+    <div class="grammar-box">
+      <h4>Pola Kalimat Utama</h4>
+      <table class="arabic-table">
+        <thead><tr><th>#</th><th>Arab</th><th>Transliterasi</th><th>Indonesia</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="ar">أيْنَ تَسْكُنُ ؟</td><td class="lat">Ayna taskunu?</td><td class="idn">Di mana kamu tinggal?</td></tr>
+          <tr><td>2</td><td class="ar">أسْكُنُ في + مكان</td><td class="lat">Askunu fī + [tempat]</td><td class="idn">Saya tinggal di [tempat]</td></tr>
+          <tr><td>3</td><td class="ar">أُريدُ + شيء</td><td class="lat">Urīdu + [benda]</td><td class="idn">Saya ingin [benda]</td></tr>
+          <tr><td>4</td><td class="ar">كَمْ غُرْفَةً ؟</td><td class="lat">Kam ghurfatan?</td><td class="idn">Berapa kamar?</td></tr>
+          <tr><td>5</td><td class="ar">ماذا تُريدُ لـِ ؟</td><td class="lat">Mādhā turīdu li-?</td><td class="idn">Apa yang kamu inginkan untuk…?</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grammar-box">
+      <h4>Bilangan Urut (أعداد ترتيبية)</h4>
+      <table class="arabic-table">
+        <thead><tr><th>Kardinal</th><th>Urut (Arab)</th><th>Transliterasi</th><th>Indonesia</th></tr></thead>
+        <tbody>
+          <tr><td>١</td><td class="ar">الأوَّل</td><td class="lat">Al-Awwal</td><td class="idn">Yang pertama</td></tr>
+          <tr><td>٢</td><td class="ar">الثاني</td><td class="lat">Ath-Thānī</td><td class="idn">Yang kedua</td></tr>
+          <tr><td>٣</td><td class="ar">الثالِث</td><td class="lat">Ath-Thālith</td><td class="idn">Yang ketiga</td></tr>
+          <tr><td>٤</td><td class="ar">الرابِع</td><td class="lat">Ar-Rābiʿ</td><td class="idn">Yang keempat</td></tr>
+          <tr><td>٥</td><td class="ar">الخامِس</td><td class="lat">Al-Khāmis</td><td class="idn">Yang kelima</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     UNIT 4 — DAILY LIFE
+═══════════════════════════════════════════ -->
+<section id="unit4" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">الوحدة ٤ — Unit 4</div>
+    <div class="unit-arabic-title">الحَياةُ اليَوْمِيَّة</div>
+    <div class="unit-latin">Al-Ḥayātu al-Yawmiyya</div>
+    <div class="unit-id">Kehidupan Sehari-hari</div>
+  </div>
+  <div class="lesson-toc">
+    <a class="toc-link" href="#l28">28 Rutinitas Harian</a>
+    <a class="toc-link" href="#l29">29 Tugas Akhir Pekan</a>
+    <a class="toc-link" href="#l30">30 Rutinitas Liburan</a>
+    <a class="toc-link" href="#l31">31 Tata Bahasa</a>
+  </div>
+  <div class="lesson" id="l28">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٢٨ — Pelajaran 28</div>
+      <div class="lesson-title-ar">الرُّوتين اليَوْمِيّ</div>
+      <div class="lesson-subtitle">Rutinitas Sehari-hari</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line"><div class="dl-speaker">طارق — Tariq</div><div class="dl-arabic">مَتى تَسْتَيْقِظُ ؟</div><div class="dl-latin">Matā tastayqiẓu?</div><div class="dl-id">Kapan kamu bangun tidur?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">طاهر — Tahir</div><div class="dl-arabic">أسْتَيْقِظُ عِنْدَ الفَجْرِ .</div><div class="dl-latin">Astayqiẓu ʿinda al-fajr.</div><div class="dl-id">Saya bangun saat Subuh.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">طارق — Tariq</div><div class="dl-arabic">أيْنَ تُصَلّي الفَجْرَ ؟</div><div class="dl-latin">Ayna tuṣallī al-fajra?</div><div class="dl-id">Di mana kamu shalat Subuh?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">طاهر — Tahir</div><div class="dl-arabic">أُصَلّي الفَجْرَ في المَسْجِدِ .</div><div class="dl-latin">Uṣallī al-fajra fī al-masjidi.</div><div class="dl-id">Saya shalat Subuh di masjid.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">طارق — Tariq</div><div class="dl-arabic">هَلْ تَنامُ بَعْدَ الصَّلاةِ ؟</div><div class="dl-latin">Hal tanāmu baʿda aṣ-ṣalāti?</div><div class="dl-id">Apakah kamu tidur setelah shalat?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">طاهر — Tahir</div><div class="dl-arabic">لا ، لا أنامُ بَعْدَ الصَّلاةِ . أقْرَأُ القُرْآنَ .</div><div class="dl-latin">Lā, lā anāmu baʿda aṣ-ṣalāti. Aqra'u al-Qur'ān.</div><div class="dl-id">Tidak, saya tidak tidur setelah shalat. Saya membaca Al-Quran.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">طارق — Tariq</div><div class="dl-arabic">وَمَتى تَذْهَبُ إلى المَدْرَسَةِ ؟</div><div class="dl-latin">Wa matā tadhhabu ilā al-madrasati?</div><div class="dl-id">Dan kapan kamu pergi ke sekolah?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">طاهر — Tahir</div><div class="dl-arabic">أذْهَبُ السّاعَةَ السّابِعَةَ بِالحافِلَةِ .</div><div class="dl-latin">Adhhabu as-sāʿata as-sābiʿa bil-ḥāfilati.</div><div class="dl-id">Saya pergi pukul tujuh dengan bus.</div></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Kosakata Rutinitas</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">مَتى</span><div class="vi-latin">Matā</div><div class="vi-id">Kapan?</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يَسْتَيْقِظُ</span><div class="vi-latin">Yastayqiẓu</div><div class="vi-id">Dia bangun tidur</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يَنامُ</span><div class="vi-latin">Yanāmu</div><div class="vi-id">Dia tidur</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يَذْهَبُ</span><div class="vi-latin">Yadhhabu</div><div class="vi-id">Dia pergi</div></div>
+      <div class="vocab-item"><span class="vi-arabic">بَعْدَ</span><div class="vi-latin">Baʿda</div><div class="vi-id">Setelah</div></div>
+      <div class="vocab-item"><span class="vi-arabic">عِنْدَ</span><div class="vi-latin">ʿInda</div><div class="vi-id">Pada (waktu)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">السَّيّارَة</span><div class="vi-latin">As-Sayyāra</div><div class="vi-id">Mobil</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الحافِلَة</span><div class="vi-latin">Al-Ḥāfila</div><div class="vi-id">Bus</div></div>
+      <div class="vocab-item"><span class="vi-arabic">المَدْرَسَة</span><div class="vi-latin">Al-Madrasa</div><div class="vi-id">Sekolah</div></div>
+      <div class="vocab-item"><span class="vi-arabic">السّاعَة</span><div class="vi-latin">As-Sāʿa</div><div class="vi-id">Jam / Pukul</div></div>
+    </div>
+  </div>
+  <div class="lesson" id="l29">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٢٩ — Pelajaran 29</div>
+      <div class="lesson-title-ar">أعمالُ يَوْمِ العُطْلَة</div>
+      <div class="lesson-subtitle">Tugas Hari Libur</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line"><div class="dl-speaker">الأُمّ — Ibu</div><div class="dl-arabic">هٰذا يَوْمُ العُطْلَةِ .</div><div class="dl-latin">Hādhā yawmu al-ʿuṭlati.</div><div class="dl-id">Ini adalah hari libur.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">الأُمّ — Ibu</div><div class="dl-arabic">ماذا سَتَفْعَلُ يا طارِقُ ؟</div><div class="dl-latin">Mādhā satafʿalu yā Ṭāriqu?</div><div class="dl-id">Apa yang akan kamu lakukan, Tariq?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">طارق — Tariq</div><div class="dl-arabic">سَأكْنُسُ غُرْفَةَ الجُلوسِ .</div><div class="dl-latin">Sa-aknusu ghurfata al-julūsi.</div><div class="dl-id">Saya akan menyapu ruang tamu.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">فاطمة — Fatimah</div><div class="dl-arabic">سَأكْنُسُ غُرْفَةَ النَّوْمِ .</div><div class="dl-latin">Sa-aknusu ghurfata an-nawmi.</div><div class="dl-id">Saya akan menyapu kamar tidur.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">أحْمَد — Ahmad</div><div class="dl-arabic">سَأغْسِلُ المَلابِسَ .</div><div class="dl-latin">Sa-aghsilu al-malābisa.</div><div class="dl-id">Saya akan mencuci pakaian.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">الجَدَّة — Nenek</div><div class="dl-arabic">أنا سَأغْسِلُ الأطْباقَ .</div><div class="dl-latin">Anā sa-aghsilu al-aṭbāqa.</div><div class="dl-id">Saya akan mencuci piring.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">الجَدّ — Kakek</div><div class="dl-arabic">وَأنا سَأقْرَأُ القُرْآنَ .</div><div class="dl-latin">Wa anā sa-aqra'u al-Qur'ān.</div><div class="dl-id">Dan saya akan membaca Al-Quran.</div></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Pekerjaan Rumah & Masa Depan</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">يَوْم العُطْلَة</span><div class="vi-latin">Yawm al-ʿuṭla</div><div class="vi-id">Hari libur</div></div>
+      <div class="vocab-item"><span class="vi-arabic">سَـ + فعل</span><div class="vi-latin">Sa- + kata kerja</div><div class="vi-id">Akan (prefiks masa depan)</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يَكْنُسُ</span><div class="vi-latin">Yaknusu</div><div class="vi-id">Dia menyapu</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يَغْسِلُ</span><div class="vi-latin">Yaghsilu</div><div class="vi-id">Dia mencuci</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يَكْوي</span><div class="vi-latin">Yakwī</div><div class="vi-id">Dia menyetrika</div></div>
+      <div class="vocab-item"><span class="vi-arabic">المَلابِس</span><div class="vi-latin">Al-Malābis</div><div class="vi-id">Pakaian</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الأطْباق</span><div class="vi-latin">Al-Aṭbāq</div><div class="vi-id">Piring-piring</div></div>
+    </div>
+  </div>
+  <div class="lesson" id="l31">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٣١–٣٦ — Pelajaran 31–36</div>
+      <div class="lesson-title-ar">الفِعْل — الأزمِنَة</div>
+      <div class="lesson-subtitle">Kata Kerja — Waktu</div>
+    </div>
+    <div class="grammar-box">
+      <h4>Konjugasi Kata Kerja (Masa Kini)</h4>
+      <table class="arabic-table">
+        <thead><tr><th>Arab</th><th>Transliterasi</th><th>Indonesia</th></tr></thead>
+        <tbody>
+          <tr><td class="ar">أسْتَيْقِظُ / تَسْتَيْقِظُ</td><td class="lat">Astayqiẓu / Tastayqiẓu</td><td class="idn">Saya bangun / Kamu bangun</td></tr>
+          <tr><td class="ar">أُصَلّي / تُصَلّي</td><td class="lat">Uṣallī / Tuṣallī</td><td class="idn">Saya shalat / Kamu shalat</td></tr>
+          <tr><td class="ar">أذْهَبُ / تَذْهَبُ</td><td class="lat">Adhhabu / Tadhhabu</td><td class="idn">Saya pergi / Kamu pergi</td></tr>
+          <tr><td class="ar">أنامُ / تَنامُ</td><td class="lat">Anāmu / Tanāmu</td><td class="idn">Saya tidur / Kamu tidur</td></tr>
+          <tr><td class="ar">أقْرَأُ / تَقْرَأُ</td><td class="lat">Aqra'u / Taqra'u</td><td class="idn">Saya membaca / Kamu membaca</td></tr>
+          <tr><td class="ar">سَأفْعَلُ / سَتَفْعَلُ</td><td class="lat">Sa-afʿalu / Sa-tafʿalu</td><td class="idn">Saya akan / Kamu akan</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     UNIT 5 — FOOD
+═══════════════════════════════════════════ -->
+<section id="unit5" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">الوحدة ٥ — Unit 5</div>
+    <div class="unit-arabic-title">الطَّعامُ والشَّرابُ</div>
+    <div class="unit-latin">Aṭ-Ṭaʿāmu wash-Sharāb</div>
+    <div class="unit-id">Makanan & Minuman</div>
+  </div>
+  <div class="lesson-toc">
+    <a class="toc-link" href="#l37">37 Makan & Kebiasaan</a>
+    <a class="toc-link" href="#l38">38 Memesan Makanan</a>
+    <a class="toc-link" href="#l39">39 Tata Bahasa</a>
+  </div>
+  <div class="lesson" id="l37">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٣٧ — Pelajaran 37</div>
+      <div class="lesson-title-ar">الوَجَبات والأكْل</div>
+      <div class="lesson-subtitle">Makanan & Kebiasaan Makan</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line"><div class="dl-speaker">قاسم — Qasim</div><div class="dl-arabic">كَمْ وَجْبَةً تَأْكُلُ في اليَوْمِ ؟</div><div class="dl-latin">Kam wajbatan ta'kulu fī al-yawmi?</div><div class="dl-id">Berapa kali kamu makan dalam sehari?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">سالم — Salim</div><div class="dl-arabic">آكُلُ ثَلاثَ وَجَباتٍ : الفَطورَ ، والغَداءَ ، والعَشاءَ .</div><div class="dl-latin">Ākulu thalātha wajabātin: al-faṭūra, wal-ghadā'a, wal-ʿashā'a.</div><div class="dl-id">Saya makan tiga kali: sarapan, makan siang, dan makan malam.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">قاسم — Qasim</div><div class="dl-arabic">هٰذا كَثيرٌ جِدّاً . أنا آكُلُ وَجْبَةً واحِدَةً .</div><div class="dl-latin">Hādhā kathīrun jiddan. Anā ākulu wajbatan wāḥidatan.</div><div class="dl-id">Itu terlalu banyak. Saya makan satu kali saja.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">قاسم — Qasim</div><div class="dl-arabic">ماذا تَأْكُلُ في الغَداءِ ؟</div><div class="dl-latin">Mādhā ta'kulu fī al-ghadā'i?</div><div class="dl-id">Apa yang kamu makan saat makan siang?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">سالم — Salim</div><div class="dl-arabic">آكُلُ الأرُزَّ والخُبْزَ .</div><div class="dl-latin">Ākulu al-aruzza wal-khubza.</div><div class="dl-id">Saya makan nasi dan roti.</div></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Kosakata Makanan</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">المَطْعَم</span><div class="vi-latin">Al-Maṭʿam</div><div class="vi-id">Restoran</div></div>
+      <div class="vocab-item"><span class="vi-arabic">وَجْبَة</span><div class="vi-latin">Wajba</div><div class="vi-id">Waktu makan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الفَطور</span><div class="vi-latin">Al-Faṭūr</div><div class="vi-id">Sarapan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الغَداء</span><div class="vi-latin">Al-Ghadā'</div><div class="vi-id">Makan siang</div></div>
+      <div class="vocab-item"><span class="vi-arabic">العَشاء</span><div class="vi-latin">Al-ʿAshā'</div><div class="vi-id">Makan malam</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الأرُزّ</span><div class="vi-latin">Al-Aruzz</div><div class="vi-id">Nasi</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الخُبْز</span><div class="vi-latin">Al-Khubz</div><div class="vi-id">Roti</div></div>
+      <div class="vocab-item"><span class="vi-arabic">السَّمَك</span><div class="vi-latin">As-Samak</div><div class="vi-id">Ikan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">السَّلَطَة</span><div class="vi-latin">As-Salaṭa</div><div class="vi-id">Salad</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الفاكِهَة</span><div class="vi-latin">Al-Fākiha</div><div class="vi-id">Buah-buahan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">كَثير</span><div class="vi-latin">Kathīr</div><div class="vi-id">Banyak</div></div>
+      <div class="vocab-item"><span class="vi-arabic">قَليل</span><div class="vi-latin">Qalīl</div><div class="vi-id">Sedikit</div></div>
+    </div>
+  </div>
+  <div class="lesson" id="l38">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٣٨ — Pelajaran 38</div>
+      <div class="lesson-title-ar">طَلَبُ الطَّعام</div>
+      <div class="lesson-subtitle">Memesan Makanan di Pesawat</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line"><div class="dl-speaker">المُضيفَة — Pramugari</div><div class="dl-arabic">ماذا تَطْلُبينَ مِنَ الطَّعامِ ؟</div><div class="dl-latin">Mādhā taṭlubīna mina aṭ-ṭaʿāmi?</div><div class="dl-id">Apa yang ingin Anda makan?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُسافِرَة — Penumpang</div><div class="dl-arabic">بَعْضَ السَّمَكِ والأرُزِّ مِنْ فَضْلِكِ .</div><div class="dl-latin">Baʿḍa as-samaki wal-aruzzi min faḍliki.</div><div class="dl-id">Sedikit ikan dan nasi, tolong.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُضيفَة — Pramugari</div><div class="dl-arabic">وَماذا تَطْلُبينَ مِنَ الشَّرابِ ؟</div><div class="dl-latin">Wa mādhā taṭlubīna mina ash-sharābi?</div><div class="dl-id">Dan apa yang ingin Anda minum?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُسافِرَة — Penumpang</div><div class="dl-arabic">ماءً مِنْ فَضْلِكِ .</div><div class="dl-latin">Mā'an min faḍliki.</div><div class="dl-id">Air, tolong.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">المُسافِرَة — Penumpang</div><div class="dl-arabic">لا ، أُفَضِّلُ القَهْوَةَ بِالحَليبِ .</div><div class="dl-latin">Lā, ufaḍḍilu al-qahwata bil-ḥalībi.</div><div class="dl-id">Tidak, saya lebih suka kopi dengan susu.</div></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Minuman & Memesan</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">يَطْلُبُ</span><div class="vi-latin">Yaṭlubu</div><div class="vi-id">Dia memesan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يُفَضِّلُ</span><div class="vi-latin">Yufaḍḍilu</div><div class="vi-id">Dia lebih suka</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يَشْرَبُ</span><div class="vi-latin">Yashrabu</div><div class="vi-id">Dia minum</div></div>
+      <div class="vocab-item"><span class="vi-arabic">ماء</span><div class="vi-latin">Mā'</div><div class="vi-id">Air</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الشّاي</span><div class="vi-latin">Ash-Shāy</div><div class="vi-id">Teh</div></div>
+      <div class="vocab-item"><span class="vi-arabic">القَهْوَة</span><div class="vi-latin">Al-Qahwa</div><div class="vi-id">Kopi</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الحَليب</span><div class="vi-latin">Al-Ḥalīb</div><div class="vi-id">Susu</div></div>
+      <div class="vocab-item"><span class="vi-arabic">التَّمْر</span><div class="vi-latin">At-Tamr</div><div class="vi-id">Kurma</div></div>
+      <div class="vocab-item"><span class="vi-arabic">العِنَب</span><div class="vi-latin">Al-ʿInab</div><div class="vi-id">Anggur</div></div>
+      <div class="vocab-item"><span class="vi-arabic">عَفْواً</span><div class="vi-latin">ʿAfwan</div><div class="vi-id">Sama-sama / Maaf</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     UNIT 6 — PRAYER
+═══════════════════════════════════════════ -->
+<section id="unit6" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">الوحدة ٦ — Unit 6</div>
+    <div class="unit-arabic-title">الصَّلاة</div>
+    <div class="unit-latin">Aṣ-Ṣalāh</div>
+    <div class="unit-id">Shalat</div>
+  </div>
+  <div class="lesson-toc">
+    <a class="toc-link" href="#l46">46 Shalat Lima Waktu</a>
+    <a class="toc-link" href="#l47">47 Perjalanan ke Makkah</a>
+  </div>
+  <div class="lesson" id="l46">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٤٦ — Pelajaran 46</div>
+      <div class="lesson-title-ar">الصَّلَوات الخَمْس</div>
+      <div class="lesson-subtitle">Shalat Lima Waktu</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line"><div class="dl-speaker">مُصْطَفى — Mustafa</div><div class="dl-arabic">أيْنَ تُصَلّي الصَّلَواتِ الخَمْسَ ؟</div><div class="dl-latin">Ayna tuṣallī aṣ-ṣalawāti al-khamsa?</div><div class="dl-id">Di mana kamu shalat lima waktu?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">قُصَيّ — Qusay</div><div class="dl-arabic">أُصَلّي الظُّهْرَ والعَصْرَ والمَغْرِبَ والعِشاءَ في مَسْجِدِ بِلال .</div><div class="dl-latin">Uṣallī aẓ-ẓuhra wal-ʿaṣra wal-maghriba wal-ʿishā'a fī masjidi Bilāl.</div><div class="dl-id">Saya shalat Dzuhur, Ashar, Maghrib, dan Isya di masjid Bilal.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">قُصَيّ — Qusay</div><div class="dl-arabic">لا أسْمَعُ الأذانَ .</div><div class="dl-latin">Lā asmaʿu al-adhāna.</div><div class="dl-id">Saya tidak mendengar adzan.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">مُصْطَفى — Mustafa</div><div class="dl-arabic">اِسْتَيْقِظْ مُبَكِّراً .</div><div class="dl-latin">Istayqiẓ mubakkiran.</div><div class="dl-id">Bangun lebih awal.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">قُصَيّ — Qusay</div><div class="dl-arabic">لا أسْتَطيعُ ، أعْمَلُ في اللَّيْلِ .</div><div class="dl-latin">Lā astaṭīʿu, aʿmalu fī al-layli.</div><div class="dl-id">Saya tidak bisa, saya bekerja malam hari.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">مُصْطَفى — Mustafa</div><div class="dl-arabic">ضَعِ المُنَبِّهَ بِجانِبِكَ .</div><div class="dl-latin">Ḍaʿi al-munabbiha bi-jānibika.</div><div class="dl-id">Letakkan jam alarmmu di sampingmu.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">قُصَيّ — Qusay</div><div class="dl-arabic">هٰذِهِ فِكْرَةٌ طَيِّبَةٌ . جَزاكَ اللهُ خَيْراً .</div><div class="dl-latin">Hādhihi fikratun ṭayyibatun. Jazāka Allāhu khayran.</div><div class="dl-id">Itu ide yang bagus. Jazakallahu khairan.</div></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Waktu Shalat</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">الظُّهْر</span><div class="vi-latin">Aẓ-Ẓuhr</div><div class="vi-id">Shalat Dzuhur</div></div>
+      <div class="vocab-item"><span class="vi-arabic">العَصْر</span><div class="vi-latin">Al-ʿAṣr</div><div class="vi-id">Shalat Ashar</div></div>
+      <div class="vocab-item"><span class="vi-arabic">المَغْرِب</span><div class="vi-latin">Al-Maghrib</div><div class="vi-id">Shalat Maghrib</div></div>
+      <div class="vocab-item"><span class="vi-arabic">العِشاء</span><div class="vi-latin">Al-ʿIshā'</div><div class="vi-id">Shalat Isya</div></div>
+      <div class="vocab-item"><span class="vi-arabic">المُنَبِّه</span><div class="vi-latin">Al-Munabbih</div><div class="vi-id">Jam alarm</div></div>
+      <div class="vocab-item"><span class="vi-arabic">جَزاكَ اللهُ خَيْراً</span><div class="vi-latin">Jazāka Allāhu khayran</div><div class="vi-id">Semoga Allah membalasmu dengan kebaikan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">لِماذا</span><div class="vi-latin">Limādhā</div><div class="vi-id">Mengapa?</div></div>
+      <div class="vocab-item"><span class="vi-arabic">اللَّيْل</span><div class="vi-latin">Al-Layl</div><div class="vi-id">Malam</div></div>
+    </div>
+  </div>
+  <div class="lesson" id="l47">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٤٧ — Pelajaran 47</div>
+      <div class="lesson-title-ar">السَّفَر للصَّلاة</div>
+      <div class="lesson-subtitle">Bepergian untuk Shalat</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line"><div class="dl-speaker">عِصام — Isam</div><div class="dl-arabic">أنا مُسافِرٌ إلى مَكَّةَ . إلى أيْنَ أنْتَ مُسافِرٌ ؟</div><div class="dl-latin">Anā musāfirun ilā Makkata. Ilā ayna anta musāfirun?</div><div class="dl-id">Saya sedang bepergian ke Makkah. Ke mana kamu bepergian?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">صالح — Salih</div><div class="dl-arabic">أنا مُسافِرٌ إلى المَدينَةِ .</div><div class="dl-latin">Anā musāfirun ilā al-Madīnati.</div><div class="dl-id">Saya sedang bepergian ke Madinah.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">عِصام — Isam</div><div class="dl-arabic">لِلصَّلاةِ في المَسْجِدِ الحَرامِ .</div><div class="dl-latin">Liṣ-ṣalāti fī al-masjidi al-ḥarāmi.</div><div class="dl-id">Untuk shalat di Masjidil Haram.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">صالح — Salih</div><div class="dl-arabic">لِلصَّلاةِ في المَسْجِدِ النَّبَوِيِّ .</div><div class="dl-latin">Liṣ-ṣalāti fī al-masjidi an-nabawiyyi.</div><div class="dl-id">Untuk shalat di Masjid Nabawi.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">صالح — Salih</div><div class="dl-arabic">أرْكَبُ الطّائِرَةَ .</div><div class="dl-latin">Arkabu aṭ-ṭā'irata.</div><div class="dl-id">Saya naik pesawat.</div></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Perjalanan & Tempat Suci</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">مُسافِر</span><div class="vi-latin">Musāfir</div><div class="vi-id">Musafir / Orang yang bepergian</div></div>
+      <div class="vocab-item"><span class="vi-arabic">مَكَّة</span><div class="vi-latin">Makka</div><div class="vi-id">Makkah</div></div>
+      <div class="vocab-item"><span class="vi-arabic">المَدينَة</span><div class="vi-latin">Al-Madīna</div><div class="vi-id">Madinah</div></div>
+      <div class="vocab-item"><span class="vi-arabic">المَسْجِد الحَرام</span><div class="vi-latin">Al-Masjid al-Ḥarām</div><div class="vi-id">Masjidil Haram</div></div>
+      <div class="vocab-item"><span class="vi-arabic">المَسْجِد النَّبَوِيّ</span><div class="vi-latin">Al-Masjid an-Nabawiyy</div><div class="vi-id">Masjid Nabawi</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الطّائِرَة</span><div class="vi-latin">Aṭ-Ṭā'ira</div><div class="vi-id">Pesawat terbang</div></div>
+      <div class="vocab-item"><span class="vi-arabic">إنْ شاءَ الله</span><div class="vi-latin">In shā'a Allāh</div><div class="vi-id">Insya Allah</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     UNIT 7 — STUDIES
+═══════════════════════════════════════════ -->
+<section id="unit7" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">الوحدة ٧ — Unit 7</div>
+    <div class="unit-arabic-title">الدِّراسَة</div>
+    <div class="unit-latin">Ad-Dirāsa</div>
+    <div class="unit-id">Pelajaran</div>
+  </div>
+  <div class="lesson-toc">
+    <a class="toc-link" href="#l55">55 Jadwal Sekolah</a>
+    <a class="toc-link" href="#l56">56 Tata Bahasa</a>
+  </div>
+  <div class="lesson" id="l55">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٥٥ — Pelajaran 55</div>
+      <div class="lesson-title-ar">الجَدْول الدِّراسِيّ</div>
+      <div class="lesson-subtitle">Jadwal Sekolah & Hari dalam Seminggu</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line"><div class="dl-speaker">غالب — Ghalib</div><div class="dl-arabic">الدِّراسَةُ خَمْسَةُ أيّامٍ في الأُسْبوعِ .</div><div class="dl-latin">Ad-dirāsatu khamsatu ayyāmin fī al-usbūʿi.</div><div class="dl-id">Sekolah berlangsung lima hari dalam seminggu.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">غانم — Ghanim</div><div class="dl-arabic">نَعَمْ ، يَوْمَ السَّبْتِ ، وَيَوْمَ الأحَدِ ، وَيَوْمَ الإثْنَيْنِ ، وَيَوْمَ الثُّلاثاءِ ، وَيَوْمَ الأرْبِعاءِ .</div><div class="dl-latin">Naʿam, yawma as-sabti, wal-aḥadi, wal-ithnayni, wal-thulāthā'i, wal-arbiʿā'i.</div><div class="dl-id">Ya, Sabtu, Ahad, Senin, Selasa, dan Rabu.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">غانم — Ghanim</div><div class="dl-arabic">مَتى تَبْدَأُ الاِخْتِباراتُ ؟ في شَهْرِ شَعْبانَ .</div><div class="dl-latin">Matā tabda'u al-ikhtibārātu? Fī shahri Shaʿbān.</div><div class="dl-id">Kapan ujian dimulai? Di bulan Sya'ban.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">غانم — Ghanim</div><div class="dl-arabic">في شَهْرِ رَمَضانَ . العُطْلَةُ ثَلاثَةُ أشْهُرٍ .</div><div class="dl-latin">Fī shahri Ramaḍāna. Al-ʿuṭlatu thalāthatu ashhurin.</div><div class="dl-id">Di bulan Ramadan. Liburan berlangsung tiga bulan.</div></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">أيّام الأُسْبوع — Hari dalam Seminggu</div>
+    <table class="arabic-table">
+      <thead><tr><th>Arab</th><th>Transliterasi</th><th>Indonesia</th></tr></thead>
+      <tbody>
+        <tr><td class="ar">السَّبْت</td><td class="lat">As-Sabt</td><td class="idn">Sabtu</td></tr>
+        <tr><td class="ar">الأحَد</td><td class="lat">Al-Aḥad</td><td class="idn">Ahad / Minggu</td></tr>
+        <tr><td class="ar">الإثْنَيْن</td><td class="lat">Al-Ithnayn</td><td class="idn">Senin</td></tr>
+        <tr><td class="ar">الثُّلاثاء</td><td class="lat">Ath-Thulāthā'</td><td class="idn">Selasa</td></tr>
+        <tr><td class="ar">الأرْبِعاء</td><td class="lat">Al-Arbiʿā'</td><td class="idn">Rabu</td></tr>
+        <tr><td class="ar">الخَميس</td><td class="lat">Al-Khamīs</td><td class="idn">Kamis</td></tr>
+        <tr><td class="ar">الجُمُعَة</td><td class="lat">Al-Jumuʿa</td><td class="idn">Jumat</td></tr>
+      </tbody>
+    </table>
+    <div class="vocab-title">المواد الدراسية — Mata Pelajaran</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">الثَّقافَة الإسْلاميَّة</span><div class="vi-latin">Ath-Thaqāfa al-Islāmiyya</div><div class="vi-id">Pendidikan Agama Islam</div></div>
+      <div class="vocab-item"><span class="vi-arabic">اللُّغَة العَرَبيَّة</span><div class="vi-latin">Al-Lugha al-ʿArabiyya</div><div class="vi-id">Bahasa Arab</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الرِّياضيّات</span><div class="vi-latin">Ar-Riyāḍiyyāt</div><div class="vi-id">Matematika</div></div>
+      <div class="vocab-item"><span class="vi-arabic">العُلوم</span><div class="vi-latin">Al-ʿUlūm</div><div class="vi-id">Ilmu Pengetahuan Alam</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الحاسوب</span><div class="vi-latin">Al-Ḥāsūb</div><div class="vi-id">Komputer</div></div>
+      <div class="vocab-item"><span class="vi-arabic">الاِخْتِبارات</span><div class="vi-latin">Al-Ikhtibārāt</div><div class="vi-id">Ujian-ujian</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     UNIT 8 — WORK
+═══════════════════════════════════════════ -->
+<section id="unit8" class="unit-section">
+  <div class="unit-header">
+    <div class="unit-num">الوحدة ٨ — Unit 8</div>
+    <div class="unit-arabic-title">العَمَل</div>
+    <div class="unit-latin">Al-ʿAmal</div>
+    <div class="unit-id">Pekerjaan</div>
+  </div>
+  <div class="lesson-toc">
+    <a class="toc-link" href="#l64">64 Pekerjaan & Tempat Kerja</a>
+    <a class="toc-link" href="#l65">65 Tata Bahasa</a>
+  </div>
+  <div class="lesson" id="l64">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٦٤ — Pelajaran 64</div>
+      <div class="lesson-title-ar">الوَظائِف ومَكان العَمَل</div>
+      <div class="lesson-subtitle">Pekerjaan & Tempat Kerja</div>
+    </div>
+    <div class="dialogue">
+      <div class="dialogue-line"><div class="dl-speaker">عُثْمان — Utsman</div><div class="dl-arabic">أعْمَلُ طَبيباً . ماذا تَعْمَلُ أنْتَ ؟</div><div class="dl-latin">Aʿmalu ṭabīban. Mādhā taʿmalu anta?</div><div class="dl-id">Saya bekerja sebagai dokter. Apa pekerjaanmu?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">عَلِيّ — Ali</div><div class="dl-arabic">أعْمَلُ مُهَنْدِساً .</div><div class="dl-latin">Aʿmalu muhandisan.</div><div class="dl-id">Saya bekerja sebagai insinyur.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">عَلِيّ — Ali</div><div class="dl-arabic">أعْمَلُ في شَرِكَةٍ . وَأيْنَ تَعْمَلُ أنْتَ ؟</div><div class="dl-latin">Aʿmalu fī sharikatin. Wa ayna taʿmalu anta?</div><div class="dl-id">Saya bekerja di perusahaan. Dan di mana kamu bekerja?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">عُثْمان — Utsman</div><div class="dl-arabic">أعْمَلُ في المُسْتَشْفى .</div><div class="dl-latin">Aʿmalu fī al-mustashfā.</div><div class="dl-id">Saya bekerja di rumah sakit.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">عُثْمان — Utsman</div><div class="dl-arabic">هَلْ تُحِبُّ عَمَلَكَ ؟</div><div class="dl-latin">Hal tuḥibbu ʿamalaka?</div><div class="dl-id">Apakah kamu menyukai pekerjaanmu?</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">عَلِيّ — Ali</div><div class="dl-arabic">نَعَمْ ، أُحِبُّ عَمَلي .</div><div class="dl-latin">Naʿam, uḥibbu ʿamalī.</div><div class="dl-id">Ya, saya menyukai pekerjaanku.</div></div>
+      <div class="dialogue-line"><div class="dl-speaker">عُثْمان — Utsman</div><div class="dl-arabic">وَأنا أُحِبُّ عَمَلي أيْضاً .</div><div class="dl-latin">Wa anā uḥibbu ʿamalī ayḍan.</div><div class="dl-id">Dan saya juga menyukai pekerjaanku.</div></div>
+    </div>
+    <div class="section-divider"></div>
+    <div class="vocab-title">المُفرَدات — Kosakata Pekerjaan</div>
+    <div class="vocab-grid">
+      <div class="vocab-item"><span class="vi-arabic">يَعْمَلُ</span><div class="vi-latin">Yaʿmalu</div><div class="vi-id">Dia bekerja</div></div>
+      <div class="vocab-item"><span class="vi-arabic">العَمَل</span><div class="vi-latin">Al-ʿAmal</div><div class="vi-id">Pekerjaan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">شَرِكَة</span><div class="vi-latin">Sharika</div><div class="vi-id">Perusahaan</div></div>
+      <div class="vocab-item"><span class="vi-arabic">المُسْتَشْفى</span><div class="vi-latin">Al-Mustashfā</div><div class="vi-id">Rumah sakit</div></div>
+      <div class="vocab-item"><span class="vi-arabic">يُحِبُّ</span><div class="vi-latin">Yuḥibbu</div><div class="vi-id">Dia menyukai</div></div>
+      <div class="vocab-item"><span class="vi-arabic">ساعَة</span><div class="vi-latin">Sāʿa</div><div class="vi-id">Jam</div></div>
+      <div class="vocab-item"><span class="vi-arabic">أيْضاً</span><div class="vi-latin">Ayḍan</div><div class="vi-id">Juga</div></div>
+    </div>
+  </div>
+  <div class="lesson" id="l65">
+    <div class="lesson-header">
+      <div class="lesson-num">الدرس ٦٥–٧٢ — Pelajaran 65–72</div>
+      <div class="lesson-title-ar">التراكيب والمُراجَعَة</div>
+      <div class="lesson-subtitle">Tata Bahasa & Ulasan</div>
+    </div>
+    <div class="grammar-box">
+      <h4>Pola Kalimat Pekerjaan</h4>
+      <table class="arabic-table">
+        <thead><tr><th>Arab</th><th>Transliterasi</th><th>Indonesia</th></tr></thead>
+        <tbody>
+          <tr><td class="ar">ماذا تَعْمَلُ ؟</td><td class="lat">Mādhā taʿmalu?</td><td class="idn">Apa pekerjaanmu?</td></tr>
+          <tr><td class="ar">أعْمَلُ طَبيباً</td><td class="lat">Aʿmalu ṭabīban</td><td class="idn">Saya bekerja sebagai dokter</td></tr>
+          <tr><td class="ar">أيْنَ تَعْمَلُ ؟</td><td class="lat">Ayna taʿmalu?</td><td class="idn">Di mana kamu bekerja?</td></tr>
+          <tr><td class="ar">كَمْ ساعَةً تَعْمَلُ ؟</td><td class="lat">Kam sāʿatan taʿmalu?</td><td class="idn">Berapa jam kamu bekerja?</td></tr>
+          <tr><td class="ar">هَلْ تُحِبُّ عَمَلَكَ ؟</td><td class="lat">Hal tuḥibbu ʿamalaka?</td><td class="idn">Apakah kamu menyukai pekerjaanmu?</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     PRACTICE SECTION
+═══════════════════════════════════════════ -->
+<section id="practice" class="unit-section" id="practice-section">
+  <div class="practice-header">
+    <h2>تَدْريبات تَفاعُلِيَّة</h2>
+    <div style="font-size:0.85rem; color:var(--text-dim)">Latihan Interaktif — Semua Unit</div>
+  </div>
+
+  <div class="practice-controls">
+    <label>Unit:</label>
+    <select id="unitFilter" onchange="loadPractice()">
+      <option value="all">Semua Unit</option>
+      <option value="1">Unit 1 — Salam</option>
+      <option value="2">Unit 2 — Keluarga</option>
+      <option value="3">Unit 3 — Tempat Tinggal</option>
+      <option value="4">Unit 4 — Kehidupan Sehari-hari</option>
+      <option value="5">Unit 5 — Makanan</option>
+      <option value="6">Unit 6 — Shalat</option>
+      <option value="7">Unit 7 — Pelajaran</option>
+      <option value="8">Unit 8 — Pekerjaan</option>
+    </select>
+    <label>Jenis:</label>
+    <select id="typeFilter" onchange="loadPractice()">
+      <option value="flashcard">Flashcard Kosakata</option>
+      <option value="quiz">Kuis Dialog</option>
+    </select>
+    <div class="score-display">Skor: <span id="scoreNum">0</span> / <span id="scoreTotal">0</span></div>
+  </div>
+
+  <!-- Flashcard mode -->
+  <div id="flashcardMode">
+    <div class="flashcard-wrap">
+      <div class="flashcard" id="flashcard" onclick="flipCard()">
+        <div class="card-face card-front">
+          <div class="card-arabic" id="cardArabic">—</div>
+          <div class="card-hint">Klik untuk lihat artinya</div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-arabic" id="cardArabicBack">—</div>
+          <div class="card-latin" id="cardLatin">—</div>
+          <div class="card-id" id="cardId">—</div>
+          <div class="card-hint">Klik untuk balik</div>
+        </div>
+      </div>
+    </div>
+    <div class="practice-btns">
+      <button class="btn btn-success" onclick="markKnown()">✓ Tahu</button>
+      <button class="btn btn-danger" onclick="markUnknown()">✗ Belum tahu</button>
+      <button class="btn btn-secondary" onclick="shuffleCards()">↻ Acak & Mulai Ulang</button>
+    </div>
+    <p style="margin-top:1rem; font-size:0.78rem; color:var(--text-dim)">Kartu <span id="cardNum">1</span> dari <span id="cardOf">0</span></p>
+  </div>
+
+  <!-- Quiz mode -->
+  <div id="quizMode" style="display:none">
+    <div class="quiz-card" id="quizCard">
+      <div style="font-size:0.78rem; color:var(--text-dim); margin-bottom:0.5rem">Apa arti kalimat ini?</div>
+      <div class="quiz-question" id="quizQuestion">—</div>
+      <div class="quiz-options" id="quizOptions"></div>
+      <div class="quiz-feedback" id="quizFeedback"></div>
+    </div>
+    <div class="practice-btns" id="quizNextBtn" style="display:none">
+      <button class="btn btn-primary" onclick="nextQuestion()">Soal Berikutnya →</button>
+    </div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<footer>
+  <div class="footer-arabic">العربيّة بين يديك — Al-Arabiyyah Bayna Yadayk · Buku 1, Unit 1–8</div>
+  <p>Panduan belajar lengkap dengan transliterasi & terjemahan bahasa Indonesia</p>
+  <p style="margin-top:0.5rem">Bebas untuk semua — semoga bermanfaat 🌙</p>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────
+const vocab = [
+  // Unit 1
+  {unit:1, ar:'السَّلامُ عَلَيْكُم', lat:'As-salāmu ʿalaykum', id:'Assalamu\'alaikum / Semoga keselamatan atasmu'},
+  {unit:1, ar:'وَعَلَيْكُمُ السَّلام', lat:'Wa ʿalaykumu as-salām', id:'Wa\'alaikumussalam'},
+  {unit:1, ar:'اسْمي', lat:'Ismī', id:'Namaku adalah…'},
+  {unit:1, ar:'ما اسْمُكَ ؟', lat:'Mā ismuka?', id:'Siapa namamu? (lk.)'},
+  {unit:1, ar:'كَيْفَ حالُكَ ؟', lat:'Kayfa ḥāluka?', id:'Apa kabarmu?'},
+  {unit:1, ar:'بِخَيْرٍ ، وَالحَمْدُ لله', lat:'Bi-khayrin, wal-ḥamdu lillāh', id:'Baik, alhamdulillah'},
+  {unit:1, ar:'أنا', lat:'Anā', id:'Saya'},
+  {unit:1, ar:'أنْتَ', lat:'Anta', id:'Kamu (lk.)'},
+  {unit:1, ar:'أنْتِ', lat:'Anti', id:'Kamu (pr.)'},
+  {unit:1, ar:'هُوَ', lat:'Huwa', id:'Dia (lk.)'},
+  {unit:1, ar:'هِيَ', lat:'Hiya', id:'Dia (pr.)'},
+  {unit:1, ar:'هٰذا', lat:'Hādhā', id:'Ini (lk.)'},
+  {unit:1, ar:'هٰذِهِ', lat:'Hādhihi', id:'Ini (pr.)'},
+  {unit:1, ar:'مُدَرِّس', lat:'Mudarris', id:'Guru (lk.)'},
+  {unit:1, ar:'طالِب', lat:'Ṭālib', id:'Pelajar (lk.)'},
+  {unit:1, ar:'مُهَنْدِس', lat:'Muhandis', id:'Insinyur (lk.)'},
+  {unit:1, ar:'طَبيب', lat:'Ṭabīb', id:'Dokter (lk.)'},
+  {unit:1, ar:'مَعَ السَّلامَة', lat:'Maʿa as-salāma', id:'Sampai jumpa'},
+  {unit:1, ar:'أهْلاً وَسَهْلاً', lat:'Ahlan wa sahlan', id:'Selamat datang'},
+  {unit:1, ar:'مِنْ أيْنَ أنْتَ ؟', lat:'Min ayna anta?', id:'Dari mana asalmu?'},
+  {unit:1, ar:'نَعَمْ', lat:'Naʿam', id:'Ya'},
+  {unit:1, ar:'أخ', lat:'Akh', id:'Saudara laki-laki'},
+  {unit:1, ar:'أُخْت', lat:'Ukht', id:'Saudara perempuan'},
+  // Unit 2
+  {unit:2, ar:'أُسْرَة', lat:'Usra', id:'Keluarga'},
+  {unit:2, ar:'والِد', lat:'Wālid', id:'Ayah'},
+  {unit:2, ar:'والِدَة', lat:'Wālida', id:'Ibu'},
+  {unit:2, ar:'اِبْن', lat:'Ibn', id:'Anak laki-laki'},
+  {unit:2, ar:'اِبْنَة', lat:'Ibna', id:'Anak perempuan'},
+  {unit:2, ar:'جَدّ', lat:'Jadd', id:'Kakek'},
+  {unit:2, ar:'جَدَّة', lat:'Jadda', id:'Nenek'},
+  {unit:2, ar:'عَمّ', lat:'ʿAmm', id:'Paman (dari ayah)'},
+  {unit:2, ar:'مَنْ', lat:'Man', id:'Siapa?'},
+  {unit:2, ar:'ما شاءَ الله', lat:'Mā shā\'a Allāh', id:'Masya Allah'},
+  {unit:2, ar:'مَسْجِد', lat:'Masjid', id:'Masjid'},
+  {unit:2, ar:'أذان', lat:'Adhān', id:'Adzan'},
+  {unit:2, ar:'يَتَوَضَّأُ', lat:'Yatawḍḍa\'u', id:'Dia berwudu'},
+  {unit:2, ar:'هَيّا بِنا', lat:'Hayyā binā', id:'Ayo kita pergi'},
+  // Unit 3
+  {unit:3, ar:'بَيْت', lat:'Bayt', id:'Rumah'},
+  {unit:3, ar:'شَقَّة', lat:'Shaqqa', id:'Apartemen'},
+  {unit:3, ar:'حَيّ', lat:'Ḥayy', id:'Kawasan'},
+  {unit:3, ar:'أُريدُ', lat:'Urīdu', id:'Saya ingin'},
+  {unit:3, ar:'كَمْ', lat:'Kam', id:'Berapa?'},
+  {unit:3, ar:'دَوْر', lat:'Dawr', id:'Lantai'},
+  {unit:3, ar:'سَرير', lat:'Sarīr', id:'Tempat tidur'},
+  {unit:3, ar:'ثَلّاجَة', lat:'Thallāja', id:'Kulkas'},
+  {unit:3, ar:'فُرْن', lat:'Furn', id:'Oven / Kompor'},
+  {unit:3, ar:'مِرْآة', lat:'Mir\'āh', id:'Cermin'},
+  {unit:3, ar:'تَفَضَّلْ', lat:'Tafaḍḍal', id:'Silakan'},
+  // Unit 4
+  {unit:4, ar:'مَتى', lat:'Matā', id:'Kapan?'},
+  {unit:4, ar:'بَعْدَ', lat:'Baʿda', id:'Setelah'},
+  {unit:4, ar:'يَنامُ', lat:'Yanāmu', id:'Dia tidur'},
+  {unit:4, ar:'يَذْهَبُ', lat:'Yadhhabu', id:'Dia pergi'},
+  {unit:4, ar:'السَّيّارَة', lat:'As-Sayyāra', id:'Mobil'},
+  {unit:4, ar:'الحافِلَة', lat:'Al-Ḥāfila', id:'Bus'},
+  {unit:4, ar:'المَدْرَسَة', lat:'Al-Madrasa', id:'Sekolah'},
+  {unit:4, ar:'المَلابِس', lat:'Al-Malābis', id:'Pakaian'},
+  {unit:4, ar:'يَغْسِلُ', lat:'Yaghsilu', id:'Dia mencuci'},
+  // Unit 5
+  {unit:5, ar:'الفَطور', lat:'Al-Faṭūr', id:'Sarapan'},
+  {unit:5, ar:'الغَداء', lat:'Al-Ghadā\'', id:'Makan siang'},
+  {unit:5, ar:'العَشاء', lat:'Al-ʿAshā\'', id:'Makan malam'},
+  {unit:5, ar:'الأرُزّ', lat:'Al-Aruzz', id:'Nasi'},
+  {unit:5, ar:'الخُبْز', lat:'Al-Khubz', id:'Roti'},
+  {unit:5, ar:'الشّاي', lat:'Ash-Shāy', id:'Teh'},
+  {unit:5, ar:'القَهْوَة', lat:'Al-Qahwa', id:'Kopi'},
+  {unit:5, ar:'الحَليب', lat:'Al-Ḥalīb', id:'Susu'},
+  {unit:5, ar:'التَّمْر', lat:'At-Tamr', id:'Kurma'},
+  {unit:5, ar:'عَفْواً', lat:'ʿAfwan', id:'Sama-sama / Maaf'},
+  // Unit 6
+  {unit:6, ar:'الظُّهْر', lat:'Aẓ-Ẓuhr', id:'Shalat Dzuhur'},
+  {unit:6, ar:'العَصْر', lat:'Al-ʿAṣr', id:'Shalat Ashar'},
+  {unit:6, ar:'المَغْرِب', lat:'Al-Maghrib', id:'Shalat Maghrib'},
+  {unit:6, ar:'العِشاء', lat:'Al-ʿIshā\'', id:'Shalat Isya'},
+  {unit:6, ar:'إنْ شاءَ الله', lat:'In shā\'a Allāh', id:'Insya Allah'},
+  {unit:6, ar:'جَزاكَ اللهُ خَيْراً', lat:'Jazāka Allāhu khayran', id:'Semoga Allah membalasmu'},
+  {unit:6, ar:'المَسْجِد الحَرام', lat:'Al-Masjid al-Ḥarām', id:'Masjidil Haram'},
+  {unit:6, ar:'الطّائِرَة', lat:'Aṭ-Ṭā\'ira', id:'Pesawat terbang'},
+  // Unit 7
+  {unit:7, ar:'الدِّراسَة', lat:'Ad-Dirāsa', id:'Pelajaran'},
+  {unit:7, ar:'الاِخْتِبارات', lat:'Al-Ikhtibārāt', id:'Ujian-ujian'},
+  {unit:7, ar:'الأُسْبوع', lat:'Al-Usbūʿ', id:'Minggu'},
+  {unit:7, ar:'شَهْر', lat:'Shahr', id:'Bulan'},
+  {unit:7, ar:'الجُمُعَة', lat:'Al-Jumuʿa', id:'Jumat'},
+  {unit:7, ar:'الإثْنَيْن', lat:'Al-Ithnayn', id:'Senin'},
+  // Unit 8
+  {unit:8, ar:'العَمَل', lat:'Al-ʿAmal', id:'Pekerjaan'},
+  {unit:8, ar:'شَرِكَة', lat:'Sharika', id:'Perusahaan'},
+  {unit:8, ar:'المُسْتَشْفى', lat:'Al-Mustashfā', id:'Rumah sakit'},
+  {unit:8, ar:'يُحِبُّ', lat:'Yuḥibbu', id:'Dia menyukai'},
+  {unit:8, ar:'أيْضاً', lat:'Ayḍan', id:'Juga'},
+  {unit:8, ar:'ساعَة', lat:'Sāʿa', id:'Jam'},
+];
+
+// Quiz questions
+const quizData = [
+  {q:'السَّلامُ عَلَيْكُم', correct:'Assalamu\'alaikum', opts:['Apa kabarmu?','Siapa namamu?','Assalamu\'alaikum','Sampai jumpa'], unit:1},
+  {q:'كَيْفَ حالُكَ ؟', correct:'Apa kabarmu?', opts:['Apa kabarmu?','Dari mana?','Siapa namamu?','Selamat datang'], unit:1},
+  {q:'مَعَ السَّلامَة', correct:'Sampai jumpa', opts:['Selamat datang','Sampai jumpa','Terima kasih','Maaf'], unit:1},
+  {q:'أهْلاً وَسَهْلاً', correct:'Selamat datang', opts:['Sampai jumpa','Apa kabarmu?','Selamat datang','Tolong'], unit:1},
+  {q:'هٰذا أخي', correct:'Ini saudara laki-lakiku', opts:['Ini saudara laki-lakiku','Ini temanku','Ini ayahku','Ini guruku'], unit:1},
+  {q:'والِد', correct:'Ayah', opts:['Ibu','Kakek','Ayah','Paman'], unit:2},
+  {q:'جَدَّة', correct:'Nenek', opts:['Bibi','Nenek','Ibu','Saudara perempuan'], unit:2},
+  {q:'هَيّا بِنا', correct:'Ayo kita pergi', opts:['Ayo kita pergi','Di mana?','Kapan?','Siapa?'], unit:2},
+  {q:'بَيْت', correct:'Rumah', opts:['Apartemen','Masjid','Sekolah','Rumah'], unit:3},
+  {q:'أُريدُ', correct:'Saya ingin', opts:['Saya tahu','Saya ingin','Saya pergi','Saya makan'], unit:3},
+  {q:'مَتى', correct:'Kapan?', opts:['Di mana?','Kapan?','Siapa?','Berapa?'], unit:4},
+  {q:'الحافِلَة', correct:'Bus', opts:['Mobil','Pesawat','Bus','Sepeda'], unit:4},
+  {q:'الفَطور', correct:'Sarapan', opts:['Makan siang','Makan malam','Sarapan','Minum'], unit:5},
+  {q:'القَهْوَة', correct:'Kopi', opts:['Teh','Air','Susu','Kopi'], unit:5},
+  {q:'إنْ شاءَ الله', correct:'Insya Allah', opts:['Alhamdulillah','Masya Allah','Insya Allah','Subhanallah'], unit:6},
+  {q:'المَغْرِب', correct:'Shalat Maghrib', opts:['Shalat Subuh','Shalat Dzuhur','Shalat Maghrib','Shalat Ashar'], unit:6},
+  {q:'الاِخْتِبارات', correct:'Ujian-ujian', opts:['Mata pelajaran','Hari libur','Ujian-ujian','Sekolah'], unit:7},
+  {q:'المُسْتَشْفى', correct:'Rumah sakit', opts:['Perusahaan','Masjid','Universitas','Rumah sakit'], unit:8},
+];
+
+// ── STATE ──────────────────────────────────────
+let cards = [];
+let cardIndex = 0;
+let isFlipped = false;
+let score = 0;
+let total = 0;
+let currentQuizIndex = 0;
+let quizItems = [];
+let quizAnswered = false;
+
+// ── NAV ──────────────────────────────────────
+function showUnit(id) {
+  document.querySelectorAll('.unit-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.unit-btn').forEach(b => b.classList.remove('active'));
+  const section = document.getElementById(id);
+  if (section) section.classList.add('visible');
+  const idx = ['unit1','unit2','unit3','unit4','unit5','unit6','unit7','unit8','practice'].indexOf(id);
+  document.querySelectorAll('.unit-btn')[idx]?.classList.add('active');
+  if (id === 'practice') loadPractice();
+  window.scrollTo({top: 0, behavior:'smooth'});
+}
+
+// ── PRACTICE ──────────────────────────────────────
+function loadPractice() {
+  const unit = document.getElementById('unitFilter').value;
+  const type = document.getElementById('typeFilter').value;
+  score = 0; total = 0;
+  updateScore();
+
+  let filtered = unit === 'all' ? vocab : vocab.filter(v => v.unit == unit);
+  cards = shuffle([...filtered]);
+  cardIndex = 0;
+
+  if (type === 'flashcard') {
+    document.getElementById('flashcardMode').style.display = 'block';
+    document.getElementById('quizMode').style.display = 'none';
+    showCard();
+  } else {
+    document.getElementById('flashcardMode').style.display = 'none';
+    document.getElementById('quizMode').style.display = 'block';
+    let filteredQ = unit === 'all' ? quizData : quizData.filter(q => q.unit == unit);
+    quizItems = shuffle([...filteredQ]);
+    currentQuizIndex = 0;
+    showQuestion();
+  }
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+// ── FLASHCARD ──────────────────────────────────────
+function showCard() {
+  if (!cards.length) return;
+  const card = cards[cardIndex];
+  document.getElementById('cardArabic').textContent = card.ar;
+  document.getElementById('cardArabicBack').textContent = card.ar;
+  document.getElementById('cardLatin').textContent = card.lat;
+  document.getElementById('cardId').textContent = card.id;
+  document.getElementById('cardNum').textContent = cardIndex + 1;
+  document.getElementById('cardOf').textContent = cards.length;
+  isFlipped = false;
+  document.getElementById('flashcard').classList.remove('flipped');
+}
+
+function flipCard() {
+  isFlipped = !isFlipped;
+  document.getElementById('flashcard').classList.toggle('flipped', isFlipped);
+}
+
+function markKnown() {
+  score++; total++;
+  updateScore();
+  nextCard();
+}
+
+function markUnknown() {
+  total++;
+  updateScore();
+  nextCard();
+}
+
+function nextCard() {
+  cardIndex = (cardIndex + 1) % cards.length;
+  showCard();
+}
+
+function shuffleCards() {
+  cards = shuffle([...cards]);
+  cardIndex = 0;
+  score = 0; total = 0;
+  updateScore();
+  showCard();
+}
+
+// ── QUIZ ──────────────────────────────────────
+function showQuestion() {
+  if (!quizItems.length) return;
+  const q = quizItems[currentQuizIndex % quizItems.length];
+  document.getElementById('quizQuestion').textContent = q.q;
+  const optDiv = document.getElementById('quizOptions');
+  optDiv.innerHTML = '';
+  const shuffledOpts = shuffle([...q.opts]);
+  shuffledOpts.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-opt';
+    btn.textContent = opt;
+    btn.onclick = () => checkAnswer(btn, opt, q.correct);
+    optDiv.appendChild(btn);
+  });
+  document.getElementById('quizFeedback').className = 'quiz-feedback';
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizNextBtn').style.display = 'none';
+  quizAnswered = false;
+}
+
+function checkAnswer(btn, selected, correct) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  total++;
+  const fb = document.getElementById('quizFeedback');
+  document.querySelectorAll('.quiz-opt').forEach(b => {
+    if (b.textContent === correct) b.classList.add('correct');
+  });
+  if (selected === correct) {
+    score++;
+    btn.classList.add('correct');
+    fb.textContent = '✓ Betul! Bagus sekali!';
+    fb.className = 'quiz-feedback show ok';
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = '✗ Kurang tepat. Jawaban yang benar: ' + correct;
+    fb.className = 'quiz-feedback show no';
+  }
+  updateScore();
+  document.getElementById('quizNextBtn').style.display = 'flex';
+}
+
+function nextQuestion() {
+  currentQuizIndex++;
+  if (currentQuizIndex >= quizItems.length) {
+    quizItems = shuffle([...quizItems]);
+    currentQuizIndex = 0;
+  }
+  showQuestion();
+}
+
+function updateScore() {
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('scoreTotal').textContent = total;
+}
+
+// Init
+loadPractice();
+</script>
+</body>
+</html>
